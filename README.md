@@ -59,6 +59,8 @@ To learn more about the research that informed the original project, see [timeli
 
 The application source code can be found in the [src/](src) directory.
 
+`npm run e2e` runs browser regression checks against the built site in `docs/` (run `npm run package` first). It serves `docs/` on a local port and drives Chromium with Playwright: loading a CSV, drawing the main combinations of representation, scale and layout, legend placement, scene recording, filtering, and the Japanese and English labels. Requests to other hosts are blocked, so the shared dataviz.jp header is not part of these checks.
+
 ## Preparing your data
 
 Timeline Storyteller supports datasets of events in CSV or JSON format.

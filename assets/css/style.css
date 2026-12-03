@@ -1565,8 +1565,15 @@ body, input, textarea, select, text {
   border-right-color: var(--ts-border);
 }
 
+.option_rb {
+  min-width: 58px;
+}
+
 .option_rb_label {
   color: var(--ts-text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
 }
 
 /* Icon buttons */
@@ -1773,4 +1780,15 @@ a {
 
 .legend_element_g text {
   fill: #4b5563;
+}
+
+/* Below this width the option panel has no room for the wider captions */
+@media (max-width: 1040px) {
+  .option_rb {
+    min-width: 0;
+  }
+
+  .option_rb_label {
+    font-size: 9px;
+  }
 }

@@ -1018,12 +1018,12 @@ function toArrayBuffer(str) {
 }
 
 var imageUrlMapping = {
-  "caption.png": formUrl("caption.png"),
-  "categories.png": formUrl("categories.png"),
-  "check.png": formUrl("check.png"),
-  "clear.png": formUrl("clear.png"),
-  "close.png": formUrl("close.png"),
-  "csv.png": formUrl("csv.png"),
+  "caption.svg": formUrl("caption.svg"),
+  "categories.svg": formUrl("categories.svg"),
+  "check.svg": formUrl("check.svg"),
+  "clear.svg": formUrl("clear.svg"),
+  "close.svg": formUrl("close.svg"),
+  "csv.svg": formUrl("csv.svg"),
   "delete.png": formUrl("delete.png"),
 
   /**
@@ -1034,24 +1034,24 @@ var imageUrlMapping = {
 
   "draw.png": formUrl("draw.png"),
   "expand.png": formUrl("expand.png"),
-  "export.png": formUrl("export.png"),
-  "facets.png": formUrl("facets.png"),
-  "filter.png": formUrl("filter.png"),
-  "gif.png": formUrl("gif.png"),
-  "hide.png": formUrl("hide.png"),
-  "highlight.png": formUrl("highlight.png"),
-  "image.png": formUrl("image.png"),
-  "json.png": formUrl("json.png"),
+  "export.svg": formUrl("export.svg"),
+  "facets.svg": formUrl("facets.svg"),
+  "filter.svg": formUrl("filter.svg"),
+  "gif.svg": formUrl("gif.svg"),
+  "hide.svg": formUrl("hide.svg"),
+  "highlight.svg": formUrl("highlight.svg"),
+  "image.svg": formUrl("image.svg"),
+  "json.svg": formUrl("json.svg"),
   "l-fac.png": formUrl("l-fac.png"),
   "l-seg.png": formUrl("l-seg.png"),
   "l-uni.png": formUrl("l-uni.png"),
   "min.png": formUrl("min.png"),
-  "next.png": formUrl("next.png"),
-  "open.png": formUrl("open.png"),
+  "next.svg": formUrl("next.svg"),
+  "open.svg": formUrl("open.svg"),
   "pin.png": formUrl("pin.png"),
-  "play.png": formUrl("play.png"),
-  "png.png": formUrl("png.png"),
-  "prev.png": formUrl("prev.png"),
+  "play.svg": formUrl("play.svg"),
+  "png.svg": formUrl("png.svg"),
+  "prev.svg": formUrl("prev.svg"),
   "q.png": formUrl("q.png"),
   "r-arb.png": formUrl("r-arb.png"),
   "r-cal.png": formUrl("r-cal.png"),
@@ -1059,7 +1059,7 @@ var imageUrlMapping = {
   "r-lin.png": formUrl("r-lin.png"),
   "r-rad.png": formUrl("r-rad.png"),
   "r-spi.png": formUrl("r-spi.png"),
-  "record.png": formUrl("record.png"),
+  "record.svg": formUrl("record.svg"),
   "reset.png": formUrl("reset.png"),
   "resetBasic.png": formUrl("resetBasic.png"),
   "s-chron.png": formUrl("s-chron.png"),
@@ -1067,10 +1067,10 @@ var imageUrlMapping = {
   "s-log.png": formUrl("s-log.png"),
   "s-rel.png": formUrl("s-rel.png"),
   "s-seq.png": formUrl("s-seq.png"),
-  "segments.png": formUrl("segments.png"),
-  "story.png": formUrl("story.png"),
-  "svg.png": formUrl("svg.png"),
-  "timeline.png": formUrl("timeline.png"),
+  "segments.svg": formUrl("segments.svg"),
+  "story.svg": formUrl("story.svg"),
+  "svg.svg": formUrl("svg.svg"),
+  "timeline.svg": formUrl("timeline.svg"),
   "vl.png": formUrl("vl.png")
 };
 module.exports = function (imageName) {
@@ -2367,6 +2367,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
   }).on("end", function () {
     globals.legend_x = d3.select(this).attr("x");
     globals.legend_y = d3.select(this).attr("y");
+    globals.legend_user_placed = true;
 
     logEvent("legend moved to: " + globals.legend_x + ", " + globals.legend_y, "legend");
   });
@@ -2415,6 +2416,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
 
       globals.legend_x = 0;
       globals.legend_y = 0;
+      globals.legend_user_placed = true;
     }
     if (event.keyCode === 82 && event.altKey) {
       // recover legend
@@ -2503,7 +2505,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     name: tr("Hide export panel"),
     id: "export_close_btn",
     class: "img_btn_enabled",
-    src: imageUrls("close.png"),
+    src: imageUrls("close.svg"),
     height: 15,
     width: 15,
     title: tr("Hide export panel")
@@ -2521,7 +2523,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     type: "image",
     name: tr("Export PNG"),
     class: "img_btn_enabled export--image",
-    src: imageUrls("png.png"),
+    src: imageUrls("png.svg"),
     height: 30,
     width: 30,
     title: tr("Export PNG")
@@ -2537,7 +2539,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     type: "image",
     name: tr("Export SVG"),
     class: "img_btn_enabled export--image",
-    src: imageUrls("svg.png"),
+    src: imageUrls("svg.svg"),
     height: 30,
     width: 30,
     title: tr("Export SVG")
@@ -2553,7 +2555,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     type: "image",
     name: tr("Export animated GIF"),
     class: "img_btn_enabled export--image",
-    src: imageUrls("gif.png"),
+    src: imageUrls("gif.svg"),
     height: 30,
     width: 30,
     title: tr("Export animated GIF")
@@ -2599,7 +2601,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     type: "image",
     name: tr("Export story"),
     class: "img_btn_enabled",
-    src: imageUrls("story.png"),
+    src: imageUrls("story.svg"),
     height: 30,
     width: 30,
     title: tr("Export story")
@@ -2670,7 +2672,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     name: tr("Hide import panel"),
     id: "import_close_btn",
     class: "img_btn_enabled",
-    src: imageUrls("close.png"),
+    src: imageUrls("close.svg"),
     height: 15,
     width: 15,
     title: tr("Hide import panel")
@@ -2886,7 +2888,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     name: tr("Add Caption"),
     id: "add_caption_btn",
     class: "img_btn_enabled",
-    src: imageUrls("check.png"),
+    src: imageUrls("check.svg"),
     height: 20,
     width: 20,
     title: tr("Add Caption")
@@ -3009,7 +3011,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
           playback_bar.append("div").attr("id", "record_scene_div").attr("class", "nav_bttn").append("img").call(utils.attrs({
             id: "record_scene_btn",
             class: "img_btn_disabled",
-            src: imageUrls("record.png"),
+            src: imageUrls("record.svg"),
             height: 20,
             width: 20,
             title: tr("Record Scene")
@@ -3019,11 +3021,11 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
             }
           });
 
-          playback_bar.append("div").attr("id", "prev_scene_div").attr("class", "nav_bttn").append("img").attr("id", "prev_scene_btn").attr("height", 20).attr("width", 20).attr("src", imageUrls("prev.png")).attr("class", "img_btn_disabled").attr("title", tr("Previous Scene")).on("click", function () {
+          playback_bar.append("div").attr("id", "prev_scene_div").attr("class", "nav_bttn").append("img").attr("id", "prev_scene_btn").attr("height", 20).attr("width", 20).attr("src", imageUrls("prev.svg")).attr("class", "img_btn_disabled").attr("title", tr("Previous Scene")).on("click", function () {
             goPreviousScene();
           });
 
-          playback_bar.append("div").attr("id", "next_scene_div").attr("class", "nav_bttn").append("img").attr("height", 20).attr("width", 20).attr("class", "img_btn_disabled").attr("id", "next_scene_btn").attr("src", imageUrls("next.png")).attr("title", tr("Next Scene")).on("click", function () {
+          playback_bar.append("div").attr("id", "next_scene_div").attr("class", "nav_bttn").append("img").attr("height", 20).attr("width", 20).attr("class", "img_btn_disabled").attr("id", "next_scene_btn").attr("src", imageUrls("next.svg")).attr("title", tr("Next Scene")).on("click", function () {
             goNextScene();
           });
 
@@ -3042,7 +3044,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
           playback_cb_label.append("img").call(utils.attrs({
             id: "play_scene_btn",
             class: "img_btn_disabled",
-            src: imageUrls("play.png"),
+            src: imageUrls("play.svg"),
             height: 20,
             width: 20,
             title: tr("Toggle Playback Mode")
@@ -3244,7 +3246,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       name: tr("Hide filter panel"),
       id: "export_close_btn",
       class: "img_btn_enabled",
-      src: imageUrls("close.png"),
+      src: imageUrls("close.svg"),
       height: 15,
       width: 15,
       title: tr("Hide filter panel")
@@ -3285,7 +3287,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
         return d;
       },
       src: function src(d) {
-        return imageUrls(d === "Emphasize" ? "highlight.png" : "hide.png");
+        return imageUrls(d === "Emphasize" ? "highlight.svg" : "hide.svg");
       }
     })).style("margin-bottom", "0px");
 
@@ -3329,7 +3331,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       height: 30,
       width: 30,
       title: tr("Filter by event category"),
-      src: imageUrls("categories.png")
+      src: imageUrls("categories.svg")
     }));
 
     var all_categories = ["( All )"];
@@ -3382,7 +3384,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       height: 30,
       width: 30,
       title: tr("Filter by event facet"),
-      src: imageUrls("facets.png")
+      src: imageUrls("facets.svg")
     }));
 
     var all_facets = ["( All )"];
@@ -3454,7 +3456,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       height: 30,
       width: 30,
       title: tr("Filter by chronological segment"),
-      src: imageUrls("segments.png")
+      src: imageUrls("segments.svg")
     }));
 
     var all_segments = ["( All )"];
@@ -3482,11 +3484,11 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     selectWithParent("#timeline_metadata").style("display", "inline");
     selectWithParent("#timeline_metadata_contents").append("span").attr("class", "metadata_title").style("text-decoration", "underline").text(tr("About this data:"));
 
-    selectWithParent("#timeline_metadata_contents").append("div").attr("class", "timeline_metadata_contents_div").html("<p class='metadata_content'><img src='" + imageUrls("timeline.png") + "' width='36px' style='float: left; padding-right: 5px;'/><strong>" + tr("Cardinality & extent") + "</strong>: " + tr("{count} unique events spanning {range}", { count: globals.active_data.length, range: globals.range_text }) + " <br><strong>" + tr("Granularity") + "</strong>: " + tr(globals.segment_granularity) + "</p>");
+    selectWithParent("#timeline_metadata_contents").append("div").attr("class", "timeline_metadata_contents_div").html("<p class='metadata_content'><img src='" + imageUrls("timeline.svg") + "' width='36px' style='float: left; padding-right: 5px;'/><strong>" + tr("Cardinality & extent") + "</strong>: " + tr("{count} unique events spanning {range}", { count: globals.active_data.length, range: globals.range_text }) + " <br><strong>" + tr("Granularity") + "</strong>: " + tr(globals.segment_granularity) + "</p>");
 
     var category_metadata = selectWithParent("#timeline_metadata_contents").append("div").attr("class", "timeline_metadata_contents_div").style("border-top", "1px dashed #999");
 
-    var category_metadata_p = category_metadata.append("p").attr("class", "metadata_content").html("<img src='" + imageUrls("categories.png") + "' width='36px' style='float: left; padding-right: 5px;'/><strong>" + tr("Event categories") + "</strong>: ( " + globals.num_categories + " ) <em><strong>" + tr("Note") + "</strong>: " + tr("click on the swatches to assign custom colors to categories.") + "</em><br>");
+    var category_metadata_p = category_metadata.append("p").attr("class", "metadata_content").html("<img src='" + imageUrls("categories.svg") + "' width='36px' style='float: left; padding-right: 5px;'/><strong>" + tr("Event categories") + "</strong>: ( " + globals.num_categories + " ) <em><strong>" + tr("Note") + "</strong>: " + tr("click on the swatches to assign custom colors to categories.") + "</em><br>");
 
     var category_metadata_element = category_metadata_p.selectAll(".category_element").data(globals.categories.domain().sort()).enter().append("g").attr("class", "category_element");
 
@@ -3514,7 +3516,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
 
     category_metadata.append("p").html("<br>");
 
-    selectWithParent("#timeline_metadata_contents").append("div").attr("class", "timeline_metadata_contents_div").style("border-top", "1px dashed #999").html("<p class='metadata_content'><img src='" + imageUrls("facets.png") + "' width='36px' style='float: left; padding-right: 5px;'/><strong>" + tr("Timeline facets") + "</strong>: " + (globals.facets.domain().length > 1 ? "( " + globals.num_facets + " ) " + globals.facets.domain().slice(0, 30).map(escapeHtml).join(" .. ") : tr("(none)")) + "</p>");
+    selectWithParent("#timeline_metadata_contents").append("div").attr("class", "timeline_metadata_contents_div").style("border-top", "1px dashed #999").html("<p class='metadata_content'><img src='" + imageUrls("facets.svg") + "' width='36px' style='float: left; padding-right: 5px;'/><strong>" + tr("Timeline facets") + "</strong>: " + (globals.facets.domain().length > 1 ? "( " + globals.num_facets + " ) " + globals.facets.domain().slice(0, 30).map(escapeHtml).join(" .. ") : tr("(none)")) + "</p>");
 
     if (shouldDrawTimeline) {
       drawTimeline(globals.active_data);
@@ -3537,6 +3539,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     adjustSvgSize();
 
     main_svg.call(timeline_vis.duration(instance._getAnimationStepDuration()).tl_scale(this.value).height(globals.height).width(globals.width));
+    scheduleLegendPlacement();
 
     updateRadioBttns(timeline_vis.tl_scale(), timeline_vis.tl_layout(), timeline_vis.tl_representation());
   });
@@ -3557,6 +3560,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     adjustSvgSize();
 
     main_svg.call(timeline_vis.duration(instance._getAnimationStepDuration()).tl_layout(this.value).height(globals.height).width(globals.width));
+    scheduleLegendPlacement();
 
     updateRadioBttns(timeline_vis.tl_scale(), timeline_vis.tl_layout(), timeline_vis.tl_representation());
   });
@@ -3587,6 +3591,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     adjustSvgSize();
 
     main_svg.call(timeline_vis.duration(instance._getAnimationStepDuration()).tl_representation(this.value).height(globals.height).width(globals.width));
+    scheduleLegendPlacement();
 
     if (timeline_vis.tl_representation() === "Curve" && !globals.dirty_curve) {
       selectWithParent(".timeline_frame").style("cursor", "crosshair");
@@ -3904,6 +3909,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
 
     globals.legend_x = scene.s_legend_x;
     globals.legend_y = scene.s_legend_y;
+    globals.legend_user_placed = true;
 
     main_svg.selectAll(".timeline_caption").remove();
 
@@ -4166,6 +4172,9 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       });
 
       globals.legend_panel.append("text").text(tr("LEGEND")).attr("class", "legend_title").attr("dy", "1.4em").attr("dx", "0em").attr("transform", "translate(5,0)rotate(0)");
+
+      globals.legend_user_placed = !!hasScenes;
+      scheduleLegendPlacement();
     }
 
     return new Promise(function (resolve) {
@@ -4178,6 +4187,87 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
   }
 
   instance._drawTimeline = drawTimeline;
+
+  /**
+   * Moves the legend to the corner of the visible canvas where it covers the least of the timeline.
+   * It stays where it is once the user has dragged it or a scene has positioned it.
+   */
+  var legendPlacementToken = 0;
+
+  function overlapArea(a, b) {
+    var w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    var h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    return w > 0 && h > 0 ? w * h : 0;
+  }
+
+  function placeLegend() {
+    var legend = selectWithParent(".legend");
+    if (globals.legend_user_placed || instance.playback_mode || legend.empty() || !instance._container.node()) {
+      return;
+    }
+
+    var svgBox = main_svg.node().getBoundingClientRect();
+    var viewBox = instance._container.node().getBoundingClientRect();
+    var legendBox = legend.select(".legend_rect").node().getBoundingClientRect();
+    var visibleWidth = Math.min(svgBox.right, viewBox.right) - svgBox.left;
+    var visibleHeight = Math.min(svgBox.bottom, viewBox.bottom) - svgBox.top;
+    var right = Math.max(0, visibleWidth - legendBox.width - 10);
+    var bottom = Math.max(globals.margin.top, visibleHeight - globals.margin.bottom - legendBox.height);
+
+    var marks = [];
+    main_svg.selectAll(".timeline_event_g, .facet_title, .segment_title").each(function () {
+      var box = this.getBoundingClientRect();
+      if (box.width > 0 && box.height > 0) {
+        marks.push(box);
+      }
+    });
+
+    var best;
+    [[0, globals.margin.top], [right, globals.margin.top], [0, bottom], [right, bottom]].forEach(function (corner) {
+      var box = {
+        left: svgBox.left + corner[0],
+        top: svgBox.top + corner[1],
+        right: svgBox.left + corner[0] + legendBox.width,
+        bottom: svgBox.top + corner[1] + legendBox.height
+      };
+      var covered = marks.reduce(function (sum, mark) {
+        return sum + overlapArea(box, mark);
+      }, 0);
+      if (!best || covered < best.covered) {
+        best = { x: corner[0], y: corner[1], covered: covered };
+      }
+    });
+
+    legend.transition().duration(instance._getAnimationStepDuration()).attr("x", best.x).attr("y", best.y);
+
+    globals.legend_x = best.x;
+    globals.legend_y = best.y;
+  }
+
+  // The timeline settles over several animation steps, so wait until the marks stop moving.
+  function scheduleLegendPlacement() {
+    var token = ++legendPlacementToken;
+    var previous = null;
+    var checksLeft = 30;
+    var check = function check() {
+      if (token !== legendPlacementToken) {
+        return;
+      }
+      var signature = "";
+      main_svg.selectAll(".timeline_event_g").each(function () {
+        var box = this.getBoundingClientRect();
+        signature += Math.round(box.left) + "," + Math.round(box.top) + "," + Math.round(box.width) + ";";
+      });
+      checksLeft -= 1;
+      if (signature && signature === previous || checksLeft <= 0) {
+        placeLegend();
+      } else {
+        previous = signature;
+        setTimeout(check, 400);
+      }
+    };
+    setTimeout(check, 400);
+  }
 
   /**
    --------------------------------------------------------------------------------------
@@ -5349,12 +5439,6 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     }
   });
 
-  selectWithParent().append("div").attr("id", "hint_div").attr("class", "control_div");
-
-  var intro_div = selectWithParent("#hint_div").append("div").attr("id", "intro_div");
-
-  intro_div.append("div").attr("class", "intro_btn").html("<a title='" + tr("About & getting started") + "' href='" + helpUrl + "' target='_blank'><img src='" + imageUrls("q.png") + "' width=30 height=30 class='img_btn_enabled'></img></a>");
-
   /**
    * Sets the color for the given category
    * @param {string} category The category to change
@@ -5496,7 +5580,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
       label: tr("Open"),
       items: [{
         name: tr("Load timeline data"),
-        image: imageUrls("open.png"),
+        image: imageUrls("open.svg"),
         id: "import_visible_btn",
         click: function click(instance) {
           selectWithParent("#filter_div").style("display", "none");
@@ -5518,7 +5602,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
       label: tr("Annotate"),
       items: [{
         name: tr("Add caption"),
-        image: imageUrls("caption.png"),
+        image: imageUrls("caption.svg"),
         click: function click(instance) {
           logEvent("open caption dialog", "annotation");
 
@@ -5532,7 +5616,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
         }
       }, {
         name: tr("Add image"),
-        image: imageUrls("image.png"),
+        image: imageUrls("image.svg"),
         click: function click(instance) {
           logEvent("open image dialog", "annotation");
 
@@ -5546,7 +5630,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
         }
       }, {
         name: tr("Clear annotations, captions, & images"),
-        image: imageUrls("clear.png"),
+        image: imageUrls("clear.svg"),
         click: function click(instance) {
           instance.clearCanvas();
         }
@@ -5556,7 +5640,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
       label: tr("Filter"),
       items: [{
         text: tr("Export"),
-        image: imageUrls("filter.png"),
+        image: imageUrls("filter.svg"),
         click: function click(instance) {
           logEvent("open filter dialog", "filter");
 
@@ -5578,7 +5662,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
       label: tr("Export"),
       items: [{
         text: tr("Export"),
-        image: imageUrls("export.png"),
+        image: imageUrls("export.svg"),
         click: function click(instance) {
           selectWithParent("#filter_div").style("display", "none");
           selectWithParent("#caption_div").style("display", "none");
@@ -5625,7 +5709,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
         },
         file: {
           text: tr("Load Saved Story"),
-          image: imageUrls("story.png"),
+          image: imageUrls("story.svg"),
           width: 40,
           height: 40,
           init: function init(inst, element) {
@@ -5683,7 +5767,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
         },
         json: {
           name: tr("Load from JSON"),
-          image: imageUrls("json.png"),
+          image: imageUrls("json.svg"),
           init: function init(inst, element) {
             element.append("input").call(utils.attrs({
               type: "file",
@@ -5711,7 +5795,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
         },
         csv: {
           name: tr("Load from CSV"),
-          image: imageUrls("csv.png"),
+          image: imageUrls("csv.svg"),
           init: function init(inst, element) {
             element.append("input").call(utils.attrs({
               type: "file",
@@ -6469,7 +6553,6 @@ TimelineStoryteller.prototype.setUIScale = function (scale) {
   this.importPanel.element.style("transform", "scale(" + scale + ")");
   selectWithParent("#navigation_div").style("transform", "scale(" + scale + ")");
   selectWithParent("#menu_div").style("transform", "scale(" + scale + ")");
-  selectWithParent("#hint_div").style("transform", "scale(" + scale + ")");
 };
 
 /**
@@ -6498,8 +6581,6 @@ TimelineStoryteller.prototype.applyOptions = function (updateMenu) {
 
   // allowImageExport
   selectAllWithParent(".export--image").style("display", !options.export || options.export.images === false ? "none" : null);
-
-  selectAllWithParent("#hint_div").style("display", options.showHints === false ? "none" : null);
 
   if (updateMenu) {
     this._initializeMenu(options.menu);
@@ -6740,8 +6821,6 @@ TimelineStoryteller.prototype.setPlaybackMode = function (isPlayback, addLog) {
 
   toggleElement(optionDiv, "top", 10);
   toggleElement(menuDiv, "left", 10);
-  toggleElement(selectWithParent("#hint_div"), "top", 20);
-  toggleElement(selectWithParent("#intro_div"), "top", 10);
   toggleElement(selectWithParent("#footer"), "bottom", 0);
 
   // Toggle a playback-mode class
@@ -6791,33 +6870,33 @@ module.exports = TimelineStoryteller;
 /***/ (function(module, exports, __webpack_require__) {
 
 var map = {
-	"./caption.png": 32,
-	"./categories.png": 33,
-	"./check.png": 34,
-	"./clear.png": 35,
-	"./close.png": 36,
-	"./csv.png": 37,
+	"./caption.svg": 32,
+	"./categories.svg": 33,
+	"./check.svg": 34,
+	"./clear.svg": 35,
+	"./close.svg": 36,
+	"./csv.svg": 37,
 	"./delete.png": 38,
 	"./draw.png": 39,
 	"./expand.png": 40,
-	"./export.png": 41,
-	"./facets.png": 42,
-	"./filter.png": 43,
-	"./gif.png": 44,
-	"./hide.png": 45,
-	"./highlight.png": 46,
-	"./image.png": 47,
-	"./json.png": 48,
+	"./export.svg": 41,
+	"./facets.svg": 42,
+	"./filter.svg": 43,
+	"./gif.svg": 44,
+	"./hide.svg": 45,
+	"./highlight.svg": 46,
+	"./image.svg": 47,
+	"./json.svg": 48,
 	"./l-fac.png": 49,
 	"./l-seg.png": 50,
 	"./l-uni.png": 51,
 	"./min.png": 52,
-	"./next.png": 53,
-	"./open.png": 54,
+	"./next.svg": 53,
+	"./open.svg": 54,
 	"./pin.png": 55,
-	"./play.png": 56,
-	"./png.png": 57,
-	"./prev.png": 58,
+	"./play.svg": 56,
+	"./png.svg": 57,
+	"./prev.svg": 58,
 	"./q.png": 59,
 	"./r-arb.png": 60,
 	"./r-cal.png": 61,
@@ -6825,7 +6904,7 @@ var map = {
 	"./r-lin.png": 63,
 	"./r-rad.png": 64,
 	"./r-spi.png": 65,
-	"./record.png": 66,
+	"./record.svg": 66,
 	"./reset.png": 67,
 	"./resetBasic.png": 68,
 	"./s-chron.png": 69,
@@ -6833,10 +6912,10 @@ var map = {
 	"./s-log.png": 71,
 	"./s-rel.png": 72,
 	"./s-seq.png": 73,
-	"./segments.png": 74,
-	"./story.png": 75,
-	"./svg.png": 76,
-	"./timeline.png": 77,
+	"./segments.svg": 74,
+	"./story.svg": 75,
+	"./svg.svg": 76,
+	"./timeline.svg": 77,
 	"./vl.png": 78
 };
 function webpackContext(req) {
@@ -10777,7 +10856,7 @@ AddImageDialog.prototype._addSelectedFile = function (file) {
   this._selectedFiles.push(file);
   var fileContainer = this._selectedFilesContainer.html("").append("div").attr("role", "button").attr("tabIndex", 0).attr("class", "add_image_selected_file");
   fileContainer.append("span").text(file.name);
-  fileContainer.append("img").attr("class", "selected_file_remove_btn").attr("src", imageUrls("close.png"));
+  fileContainer.append("img").attr("class", "selected_file_remove_btn").attr("src", imageUrls("close.svg"));
   fileContainer.on("click", function () {
     _this.reset(false);
   });
@@ -12386,37 +12465,37 @@ function fromByteArray (uint8) {
 /* 32 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÂ\u0000\u0000\u000eÂ\u0001\u0015(J\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0001ÑIDATXGÍÖ!rA\u0018\u0005`\r&  \n\u0006ý\u000f\u001a,\nZ,\u001aL*6I\u0010Ä¤É¤bU\u0004ÿëì;\u0017ÞåÎ3{åÙð9÷ïcÙ1æ_¡aL41Ñ0&\u001aÆDÃh\u0018\u0013\rc¢!Úï÷f:Õje>D¼Ç\u001c\u000ed»\\.Íûý÷\u0014\rÕn·FÂ.:Ntga7Öóùô\u000e!Ü¤a\u0017a_ÑÐÂ\u0003!¸³°\u0013;Ë\u000b\u0014C^¯Ôóm¯×«¿Å@á8d4\u001aI=ß¶×ëù[\f\u0014CÍ¦ÔómËå²¿Å@J%ï\u0000S©T¤înkµ\u001aí¢b±èm\u0007Â\u0003L»Ýj¾mµZ*ì0@õzÝ;féáFµZ-ºQÃáPjîÆy|ãx<:G¿ùí«.³½ßï\u0012»\u001dçñ­ôQü%kë\u0005ßÐóù\\¼\u0013¢Ûñx,Oòi4\u001aÉA\u000b¿eét:[\u001aØÿ/y\u0018K·ýÅ@Ã\u0010=¸ÝnåÉ;!º],\u0016òä\u001d\u001e\\¯×òä\u0010ÝÎf3yò¢aÚãñHY·ÛM\"ÞcÒÿÄçóY\"ÞK£¡êv»¿\u0007ñ[Á`kKC«ßï'Ç6<y'd2$[ûg+~ËBÃh\u0018\u0013\rc¢aL41Ñ0\u001eSø\u0001)`êÛÛã¡\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-4 3.5v-3.5H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z\"/><path d=\"M7.5 9h9M7.5 12.5h6\"/></svg>\n"
 
 /***/ }),
 /* 33 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÃ\u0000\u0000\u000eÃ\u0001Ço¨d\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0002\u0002IDATXGíÍKTQ\u0018Æg!äf\\\u001b·n\u0002!ÚBé¢ Aú\u001fZ´qQ8AË¶!:3~yg\u0012ÉE¦B\tÍ¦rFJ*G-6êxÇ\u000ft(æ¶Py<ïò½çx®n<.î\u001fç¹ïû\u0004\u0000\\*¥I¥I¥I¤â äàÓÆ\u001ef7÷Ñ@7ùâ?¡p?K¢ã§ÎÄ©Ð÷ÞÜ\u0018¹ô0\u0005\"¹ºÎåmôüÒÓMïu¡p?0z\u0013ãw=¡»ÙüwÙw\u0017ãk6ú~ï EOD\u0010]Ü\u0010\n÷+Rõ¨hñî2ù\u001fÏ\u0002q²þ \rþ /üA^yPê\u001cÂ9yP0uG9ÀMP\fú¼9/ù,\u0010ïÿØx³Ñ±TÐÒ¾X@|I\u001e\u0014\u0018©Ád-Êu§BßéÎþ»+ûîÂ4ÊÒ$ÊÒ$ÊÒ$RnO£·¦\u000fÑ[ýZÂ7\"H=z#\u0014î\u001f>\u0016¯§AA ÄÝÿýä³@¼{2{\u0016\u0012M¯µÄ\u001b\u0013xÕl\tû\b]\u0005^\\÷&t\rÎÊ\u0017Ég\nMyõ0.\u0014îÓ\u0003Ü<«³|\u0016\bËgð\u0007¹|\u0016\bËgj;Ç \u0007\u00170èmë\u0004\u0006j\u0007\u0011k\u0018Ö2t;Øýa¡p\u001f­eÀó*oÄ³|\u0016b¡ìà\u001c¾Zß´dæ`/ÛBá~)\u001dó¡\u000bÎL·.>FpL¶Ëgá2 ,M¢,M¢,ÍÀ\tfK\u0019\\t\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\" fill=\"#43b5c7\" stroke=\"none\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\" fill=\"#2ca02c\" stroke=\"none\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\" fill=\"#9b59b6\" stroke=\"none\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\" fill=\"#f2a94c\" stroke=\"none\"/></svg>\n"
 
 /***/ }),
 /* 34 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000b\u0011\u0000\u0000\u000b\u0011\u0001d_\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0001IDATXGíÖ=,ÅP\u0018áú\r\u0011\u0004\t\u0012\u0006&\u0016\u0013\u001b\u001b\u001bFFfVffff\u0012A$\u0006\u0003E\u0018ü\f\u001800X\f\u0012\u0012ñïýn4iN¾Û[Ú\u001aÎ<Ã½ÑÓ£êk=ËåJ¶nl¢>÷)ãzñ/\u001c£\tÕGÈf|çhEê\râ\u0019ÁÍø®ÐÔ\u001aÁ\u000b´ÍønÑÄ\u001bÃ;´MvaU1&Qûdß\u0004> ÜtfDV\u0015ÈA[¨MSøybÍ!\u001a\u0010Y9Ö\u0010<X.k\rÂAð0{¨Edá¥-r\u0000m¨\u0015a\u000eÚ1mX]ñjì@[ÄwàPûl\u0001ÚÏj6`uO@.£¶é\u00022Ôä¥ïl¬¢\fÖâ\u0015Úb¦k¬\u001bßYü\u0002\u00057|5®EÈ6v\u0003x¶x¡æ!7ý¯ëÿtk\u0016Z\u000fî¡,\fÆi$R\u0017î X#\fyt$Z\u0007n m è\rãH¥6\\BÛ×\fyÝHµ\u0016ÁÜ!dR#àoFÆL«Ã>d,ÈËû¿H\u001eÄò\u001fèr¹òçyßQØ\u0012z\u0006BPw\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>\n"
 
 /***/ }),
 /* 35 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000b\u0010\u0000\u0000\u000b\u0010\u0001­#½u\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.134\u0003[z\u0000\u0000\u0003\u0013IDATXGÍ=hSQ\u0018OþJ1Á\u000e©IZ\t¨\u0018\u0012]8((T¡\"\u000e\u0015jR-]\u001c\u0004SbpJ\nèâ¢8\u0019×\"H\u0017AqÐEt\u0010ü\u0019*\bºÕ¿Á¥x|¿sËwoÎmOiÃõ§9ßû{ÎÛ{ÛTH)ÿ+f\u0018Í 1Ab4Äh\u0006Ù\u0014b\u000f8\u0007îóÚ;\u000eÊyÇÀMÆQÖKëùIp\u0015\\\u0004§Á6ÞWs:\f!Î\u0000\u001a\u0010ûA\u0015ÄÁ%pÍ3·\u000eæÁ¦ÀzgÁW°üK@;Á'0\th=2w9}5ÇU\b±\u0003ü\u0005aîë_ \u001bÜc½\u000fà\u0014xÆ<\u0015Õ÷À¤S+ÏU\bq\u0002Üâ\u001eëù\u0005z\b\u000e\u0010Ì/÷zü\u000blÑãå@Ðvð\u0016\f9×)ßU\bq\u0005Ô¸Çz~\u0016À#MQûwACo\u0003u\u0017!\nô\u0007Pñ\u001a\u001ctÖrp\u0017í³½Ï=Ö³>2~p~kß¡\u0007`_§|W!D\u0004|\u0001G¸¯{V :öy÷\u0006\u001c\u0002Þ÷Ð\u001c¨»æòB\u0019Bì\u0003¯\u0000\u0015\u000e\u0000\u0005úÆ¸\f(\u0010÷èØ>gMúÓ§Ñ\u001b(\u000f0dsyÁè1õºÑ\f\u0012+.ì\u0016V2]Ø-6D]Yt=Ú0ß%ýcrjµ*§§§iõ2µ\u001aF¬V«-Ëeêõ´]s B¡ Óéôªär¹ç4ß7P<\u001e§U9)àè%à½,0\u0006äØØXqpppÀ¾¾¾¡|>¯.ò\r\u0004ñ\re±Xä»¸zô\u001b*Ó'\u0010îè\u001eû)³æ@½½½Ë»B!WO×Ö\"\b=Ýù$«@\u0017Úèïïç\u000bLñPNXÛ@$¼\u0007ÓzH²\n¤T¯×7ãEf³Ù\u0017m§C\u0012ï·Ïj°B V«+JôÉ$û@Lf+^äøøøî¶Ó!922²W\rV\b0?hÜ¶:d\u001f(LÊJ¥òT^½\u001b\u001d\u001d¥ü\u00025ÍôJD£Ñd&\u0012Ãº¦/ûÖfgg=3ÚJ¥RK8N÷Î>Âá°\nã0<<ü×àÉªb±Ø¢\u001a\u0018»¶811Aÿ\b¸ä\u0017È\u0006ë#[Lp4®ýÀ³Ìü¤^LÖª®\u0005ZO(%ïbAc4Äh\u0006\u0014ÿ\u0000\tã°dv4c\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16\"/><path d=\"M9 7V4.5h6V7\"/><path d=\"M6 7l1 12.5h10L18 7\"/><path d=\"M10 11v5M14 11v5\"/></svg>\n"
 
 /***/ }),
 /* 36 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÁ\u0000\u0000\u000eÁ\u0001¸kí\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0001IDATXGÍ±®@\u0010E!¡§Ä/°£C-!`bí? Ñ\u0012\u0013þ\u001f·ã\u000bdwr\u0017WÌ+NBÎÜuo\u0000þ\u0015Pj\u0002¥&Pj\u0002¥&Pj\u0002¥&Pj\u0002¥&P\"Ú¶¥×ëe\u000eñÜ\u0007¯¹ßïæ\u0010Ï%PJú¾7ÉàÃR\u001d×É\u000f(%Ëeúá¥¥ì2û\u0012q>\ræJ=O'{:ÆY\t>¦q6z<\u001eF»®ë\f¯9 C²gòÌ¬-Ã@ù\r»TYFQp»Ý&·µ\f\u0003å\u0012¢øl¼Ûí(MS§L]×&×}\u0003Ê¥\u001c\u000e\u0007JÄ)s<\u001eÍ\bç\u0000åRò<§ý~Oa\u0018ê\u0017ªªø²eYFq\u001cS\u0014ES©­÷\u000f\u0003å7Æp!>S×ëu*ôRPÎaÿÃa\u0018þÉ§óRPúeÞï·ÑnY[\nJ\u0004?þíÖ¼:øµ#3> ly¹ÊRrî\u0003JÉÖÏ\u000f»ù\u0012Á\u001fYkÊp)þ¸Þ\u0007@©\t@©\t@©\t@©\tzPð\u0003ËKéú\t\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg>\n"
 
 /***/ }),
 /* 37 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÁ\u0000\u0000\u000eÁ\u0001¸kí\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0002~IDATXGí=k*A\u0014h\n\u0011R\t& \u0004!F`4ø\u0001ZØh\u0017¢±\u0010L¥\u0012°³\t¢ ¢FP\u000b?\"éò\u0003´PÏ\u0019e\u001cqÃ\u001dðrðÀÎ³;ïyÕeU\u0007\u0000ÿ\u0014¨<%¨<%¨TÏçÁd2Ñhü+\f\u0006\u0003\\\\\\@¿ß'±ø,\n*9H\\¡Î`0 ñøLTrÄ YX­V\u0012`&&9b,Ìf3?0\u0013\u001c1H\u0016\u0016Ä\u001fI\u0018$ÿ·ÐÓÓ\u0013ìv;Øl6P,\u0016³Ûíðþþ\u000eëõ\u001aÍ&s`³Ù}µZ\r²Ù¬²R(\u0014\nÁl6³³3¶Ïç@\u001f\u000bN\u0007É$s¥R\tÊå2T*\u0015xyyQö~||(Ç\u0014)ªÕ*+¥v\\.\u0007Óé\u0014\u001e\u001f\u001fáòò9ú\u0010\\.ìøáá\u0001Z­ÖÞ\u001e)^__Áçó)k5ô¹R(\u0014È\u0016`\u0012uÅ\u0002Ün7\fCp¹\\{×K)J¥ ^¯+ëÑh\u0004ét\u001a¾¾¾Ø\u0000ê\u001c\u000e\u0007L&\u0013v\u001cÇ¡ÑhÀv»Uöp¤\u0014¢ÐûÞÔ\u0014úD],\u0016cCékµZA4\u001aU®§/úò5GZ!^¯g÷è¯®®¾¹óóóo\"µ\f~\u000b\u001dã·Ð1~\u000biAÅA%G\fÑÊÍÍ\rÙg\u001e\u0003\u001cqVz½\u001eÙ\u000eºD\"\u0001Lfûû{\u0018Çì<\u0006*9â ­t»]V\n;\u0017\b\u0004H4>J\u0018¦\u0015Z~\n¢\u000fÃ$\u0016ÅA%G\fÔ\nV(\u0018\fH|\u001aTrÔ?A,twwGâð\u0019\"¨äðÀ¢.ä÷ûI\u0014JÎóóóÞ ­´Ûmx{{\u0003§ÓIbðìC R\r}····àñxÀëõ\u001eåúúýk\u0014s´ÊSÊSÊÓ\u0001º?û¸oê+µ\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h8.5L19 7.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/><path d=\"M14.5 3v4.5H19\"/><text x=\"12\" y=\"17.6\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"5.6\" font-weight=\"700\" fill=\"#1f2937\" stroke=\"none\">CSV</text></svg>\n"
 
 /***/ }),
 /* 38 */
@@ -12440,49 +12519,49 @@ module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u
 /* 41 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÁ\u0000\u0000\u000eÁ\u0001¸kí\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0001øIDATXGÍÓMNëP\f\u0005à´i\u0003BMw\ns,%°\b\u0016ú7¯:`wl\u0019àSÅÕ­súH`é{\t§®¯\u001fWô¢øWhøhè%ÎØX4ô²ËíEC/»\fØX4ô²ËíEC/»\fØX4ô²ËíEC/»LéõzÑÐË,¢ÞY¯\u0017\r½Ì\"êõzÑÐË,¢^Y¯\u0017\r½Ì\"êõzÑÐË,¢Y¯\u0017\r½Ì\"êõzÑ0Ïs{Hç&\u001cU=»\u0012(; kö<ECØív!]Ùl6r\u0004?j>Wµ5Íd4?\u000fh\u0018²\u0003Û²ó-\u001a¶Ûmeèo5]¢¡ÕÅÕ]º*ECÆ\u001e\u0010ËÎ«CC\u0006¿nvÇz½\u0011x=¯p¾¢a\u001düÚ1'Æt:¯âµZálEÃ&\u0013#ø^¥ô³\u0010\rÄ\\]ÝUis\u0015\r/ñ\\^\u0015Ô~\u001e¢¡\u0007æ5\tújK{B4ôÀu`&S~ÖXl&ÐÐ\u000b×Ù¡¦¿*Wéð°4c:-\u0003þæj;@®ç[\u001eÇeV«UËm¤Zÿ¤Ëåø,lWl¡ý~?G6\u001aÒñx|%®E.\u0012Ñ/3\u0018eYv¿X,Ä£¼ßI¡ÐÞAÝ\u001by3\u000eC\u001fO-ìqÜåô\u0012T$\u0003<\u0004\u0018\u0000ÃR¿ìÇÀ:ú}¼£ðÄ\fý¹¦éq1îP\u0014Eï\u0007WÇ-Út>\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v11\"/><path d=\"M7.5 10.5L12 15l4.5-4.5\"/><path d=\"M4.5 19.5h15\"/></svg>\n"
 
 /***/ }),
 /* 42 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÃ\u0000\u0000\u000eÃ\u0001Ço¨d\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0001¾IDATXGÍKK\u0002Q\u0018Oà\"(©Eõ\u0007Z\u0005-(ºº\u0012\u0004\u0013/yAÔ.P»\u0016\u001b#PÓ\n%Ã!+Em,%[\u0004QAvý²¯3G\u001c=YÇÅÃ¼ßû\rÌ³83C\u0000`¨0,ebXÊÄ°aA2u\b?¿m\u001aù\u001b0¹¯]Ò§kïÉÇ×\u001b4ê\rPU\u0015Nç\u0015Â17\u0013ú/E\u001c®u}!\u0013]È\u001fv\bKY0!×&,dàöov²88½\u001bà\tÚÐ\bDì`YÕe\\>\u001baB½MýéZÑànÂ$ÃuF¾çaÀ°Äà,|1M#ßs\u0003&õ¦ÂÎPM-Ñ±ß÷Ï\u000eÜUn RSÐh¶ª\u0010ö¿ÔRdÛ½¥/dÒx¾eR$\u0014ñ\bKY0!ÏÎpü:\u001e\u001es]¡bé\u0002!\u001fD¢!4ö\u000fb°´lÑeÊµ\faB½M³]\u0016d4¸0Ie+ÐÈ÷ÜÉË÷)½½P`¾:\u0006bÒ\"ßs\u0003&ÕÖ9;C3ÚØïoo\u0001Lã\u0004Æ¦ð0SQsÿ\u001f\"Nßª¾ÉÄô\b\"®À°\u0005\u0013²Úç\f4\u0019&Ô\u000bØ$3G\u001e°É+\tAF\u001b0É*»ô\"öB!\u001bÃR&¥<ü\u0001#f\u0006ÝAa'\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6.5h15M4 12h15M4 17.5h15\"/><path d=\"M16.5 4.5l2.5 2-2.5 2M16.5 10l2.5 2-2.5 2M16.5 15.5l2.5 2-2.5 2\"/></svg>\n"
 
 /***/ }),
 /* 43 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÃ\u0000\u0000\u000eÃ\u0001Ço¨d\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0001`IDATXGíÕ±0\u0014\u0005Ð©m\u0004ñ\u001b,mm´\u0012ìE°µôK\u0004kÑbÐÂJð+³I!ÈËyº»àÀâÜ÷q>B?\u0005Oá`¸\tÃPÄq,$¹M\u0014E¢ª*YgÂp#?êëviÊzÃL\u0014n¦ÑÊî@çìÁpýÖ÷ûµx\u0002Ã½eY´Ò«\\×xÎ\u0006ã8Zù\u0015´\u0017!BËÏ*BÖàî=\u0018\"A\u0010hCÎ }&04¡C¸¦i×q'\u0005C,Ë´a6çÉ«¸\u000fá\u0011:ÐÞ·áº®µ¡&eYÊ+¸Ç\u00046t°\t½Ç\u0001C¶mµáÔ<Ïò(¾\u0004\u001ct=ß÷å\u0011|Ï\u0006\u001cëºjlèÙ3`È¥~Òt\u0019õj çÎ!×8ÚBÜ¿\b\u0013\u0018r\rÃ -ç¹|ÏsÀë]Èæ]Èæ]Èæ_,ôè\u001a-DÏ\u0005C.º\u0010}~\u0005\f¹ú¾¿u\u0019\u0005\\]×Ýº\u0002Ã'Áð9âó\u0003;yÚ\u001aþÓ(Ë\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 5h17l-6.5 8v6l-4-2v-4z\"/></svg>\n"
 
 /***/ }),
 /* 44 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÁ\u0000\u0000\u000eÁ\u0001¸kí\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0002<IDATXGíO«9Q\u0018Ç­ÄF¤ÄBvXØX!I¤lXú½²\u0017`ag£$\nÙø²!))â5x\u0017vÞÀsÏ9¿Î4÷ü\u001ewæ6¹\u000bSùs>Ï\u0017©1\u0001À\u0002\r\u0004\r\u0004\råÔj5°Z­`±X4a6ÁétÂt:%Z|\u0016\u0005\r9Ùlì0éÎl6#z|&\u001arD^x<\u001e¢1\u0013\u000b9¢H/l6\u001bÑ¿\u001cQ¤\u0017v»è_ÌÄB(*\u0014\n0Ïár¹@¯×`0(­ív;(\u0016ìþ|>ÿG.öêR¨ÝnÃõzT*\u0005^¯\u0017*\nÙ\u0002\u0010\b\u0004Øúý~\nÑ«Ùl²g\u000eý§ræB.\u000bÏ'¸ÝnIJév»Ðh4Ø½XHþíh.T*àv»IB\f±P§Óz½.!ß«¹PµZÃá \t·Û-Yþwí÷{V«Õ7øYæBñx\u001c\u001e$ä´Z-X¯×ìþ­?\u0019åx<Â`0)§Ó\tË%»{!ÃÁË¯ÑhÄätýíäø|>4Wî´ò)¤Ä§\u0012Bj\u0010gqÐ#JÔ\u0012\u000eÉqÜ©\u0004\u001arÄAjL&ä8òù<Ëåo¤ÓiX,\u0016l\u001d\u0003\r9â µÇcV\n[K$\u0012DÏ£ !G©\u0016¢ßg2\u0019¢ÅgqÐ#\nÕ\u0015¢¯¾¢\u001f\u0003\r9ráo\u0010\u000b%I¢Ãg !\u000b¼\u0010}¹\u0013½?\u001cñ]X-Ãá\u0010úý>øý~¢ÁÝ¯@C9ôÓÆb1D\"\u0010F\u0015\tB°ÙlÈQÜ§\u0004\u001a\u001a\t\u001a\u001a\t\u001a\u001a\u0007¾\u0000¼\u0007ääÎE©c\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h8.5L19 7.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/><path d=\"M14.5 3v4.5H19\"/><text x=\"12\" y=\"17.6\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"5.6\" font-weight=\"700\" fill=\"#1f2937\" stroke=\"none\">GIF</text></svg>\n"
 
 /***/ }),
 /* 45 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000b\u0011\u0000\u0000\u000b\u0011\u0001d_\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.134\u0003[z\u0000\u0000\u0002°IDATXGíÝo\fQ\u0018Æ÷óo¹\u0010$\u0012¤n(\u0012\r.¤(Á]}$¨ø¬THKµ¾Ò¢ZRm­ßsòÌÉ=³3\u0013åbäó>ï93ûìÙÙétÿ3\r\u00035i\u0018¨IÃ@R§Ó¹\u0002Ïl\u0013\r<\u0010A.Ã¼m¦\u0006\"ÈÅº0Ò\u001f\u0005â¤Wá3¨®b\u001d¦¼<\b?\u0001µa¤Ö8Ù\u0005Ø7pÇµúkð\u0014\u001eÁ²{¿à\t<v½\u0000a¤Æ@è\u001clÃ%Ø\u0001;a\u0013&¼$\u0013s£ð\u0013NÁmh\u0015Fª\rÄV`ÚVþ\u0000¬Ù6µ\n\u0015ÃP\u001fVÏ¶R}\u0003q ¶dm\u0010~Ãe£X«-®¼2ôWám¢,\u0010\u000b÷ÂwÛ(zï\\&¢\u000b4\u0016¼kP¾2s.£è½IÛ¨ª@?\\&¢¿â2\u0011ý\u0013 ±LreðS°Ï6Þ\"Û\u0006%Ütþy8n¾~â\u001a\u000búmÓËDô×]\u0006Å@LÌÁm\"ú³.ð\u000fAc/åmê½J[.31\u0017ïÍr Ê­ûà2\bÿ\t4)YR¯¬^_\u0016s/ád¨C\u0007ÑXv¹W.ðÏ!|ÉÂ@rEðÛ.3×&±¨üYÓ×Cñ¨­ü~Ð(ªÂ\u001bn\u0007á/U¾u{l³@\u0007á£m\"ú.ðzZ÷\u000bl?^¯\u001bGl£èé\u0011\u0006÷\u0018Å³°d\u001bEïKÕÉCOëA£È¾\u0010½ì¦§mÿ\u0002*ï4\u0016Áªm\u0014½¯<ô$¼þR\u000eÙ&¢?\u000b£¶Aø÷pÓ6Qe B\u001c¤ÿ¢Ó¶òz%aêÄÚ\u0007p×V~\u0004ôtÌ­Lµ$\u000e¾\u0007ßà>·i·ËJ1¯÷¥ë¶òz5iü2$N4S>\u0019õkÐ¨w\u001dÍéåK÷Õ4èfW_\u000fÏIØ\u0005\u001fÚ¨6W({ÓÃë¾Ðªî¶wÌ´VÓ=¤çOë{æo¨o èr\u000f4T\u0019 ãÿ\"Ôê¦\u001e¤4\fT¯n÷7G\"Éü\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M4.5 4.5l15 15\"/></svg>\n"
 
 /***/ }),
 /* 46 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÀ\u0000\u0000\u000eÀ\u0001jÖ\t\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.134\u0003[z\u0000\u0000\u0000IDATXGíÔA\nÀ \fDÑÜÿ@\u001e¬\u0014JWVK\u0017C\b¶\u0011æÁ È_)9\u0018\u0006µt\u000b\u0012ÏC\f²\u0018d\rÍ\u000e:ÊÎç[· ^Ö\u000fJ)ýAu\u001e\u0006ÕyÖ\u000f\u001am õ½\u000f\u001fb5Ä khfÐ^¶Õ32f\u001dd}óo¬{=Az\u001aô´ØA\u00110Èó\u0005LÛ\u001a¾`È\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4.5\" width=\"10\" height=\"4\" rx=\"1\" fill=\"#1f2937\" stroke=\"none\"/><rect x=\"4\" y=\"10\" width=\"16\" height=\"4\" rx=\"1\" fill=\"#c7ccd4\" stroke=\"none\"/><rect x=\"4\" y=\"15.5\" width=\"7\" height=\"4\" rx=\"1\" fill=\"#c7ccd4\" stroke=\"none\"/></svg>\n"
 
 /***/ }),
 /* 47 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÃ\u0000\u0000\u000eÃ\u0001Ço¨d\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0001}IDATXGí½®@\u0010Fm\b\u0005Ð\u0010\u001ach$á\u001d\bPAgiogI!-­-%\u000fº\u000eÑ\u0005\u0006¼ü¹æÆâdÙ3ÌÌWP°a}\u0015¤\u0014\t)EBJR$¤Lí÷{æ8Îâ\u001c\u000e\u0007fÛ6¬éî-¡%èµ\t\u0000V\u0011»IY7©ªÊLÓda,eYÏ@Q\u0014Á*b7)ë¦Ûí\u0006×n}\u000e8;c¸\u0012uRÖM×ë\u0015®Ýú\u001cpö/P\u001f8{õ@Ûí¶ê)i×xðÕ\u0003aOçy ßûh <ÏA\r¿÷oèr¹ÀA×\u0010ý?jMÓ:n\f8{@EQTþx<6ü\u0018pö\"Ðð~\fØ?;P\u0018Cv»Ý³6\u0006ì\u001d\b\u001d\u000fÖ($Ibº®ÃcÓcï¤@iÂõu§À\u001eò·\u0005ë¢zÕÐO\nt¿ßYeÕs\u001fí_\u0014>\f\u000fÖñ>)Ðù|®Îw`__\u0018=)Ð_9N¿Á!dY®ÎU\u0003Má\u0017è\u001d_\u0017È÷}XEì¦¤ëº\u0001KÓÞR$¤\u0014\t)EBJR\u001cló\u0000ã0F½]WÅ\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"8.5\" cy=\"9.5\" r=\"1.5\"/><path d=\"M21 15.5l-4.5-4.5L7 20\"/></svg>\n"
 
 /***/ }),
 /* 48 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÁ\u0000\u0000\u000eÁ\u0001¸kí\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0002IDATXGí¿j*A\u0014Æ-Bâ\u001f¤PHac!\u0011\tB¢Äh\u0015m\u0005Ab*\u0003*\biRX\t>&*¨XE,l\u0002iíll|\u0001;ABÌÉáNXç\u001eqC\u0016¼\\\\ø±g>g¾ó¹»ì¬\u000e\u0000þ)Hqâ.!E%Ùl\u0016\f\u0006\u0003èõú_qxx\bV«\u0015:\u000e³¥{!¤(ÅblNsºÝ.³§{¢@6Ò\nÍÆì7ô¤Dl¤\u0015\u0016ÙoèI\u0002ÙH+ý(´âÿ\ftww\u0007¥R×OOO°\\.¡×ëÉdâÝnçãÏÏO¨T*ßëf³\u0019¸Ýn^ÂÛÛvÅ\"ÜÞÞÂÃÃ\u0003×\u0012\u0004F#^¯V+ðûý¼F£l97àÁ§Ó)¯1Ðx<Ö.P.\u0003¯×\u000bïïïP(\u0014Àãñðß\\.\u0017á)ç\u000fC0\u001a<ÐËË\u000bÔëum\u0003¥R)\u001e\bë\u0003Èd2ðüü\fÍf\u0013... Z­~ÏE^__ùmÄ@8^,\u0016\u0010Ç\u001fh2ÀÑÑ\u0011¤ÓiN¿ßP(ôÝ\u0018¯\u0016ñÀí\u0001k³Ù\fóù×\"Ðõõ5óë@¬\u0004øøø\u0000Ã\u0001N§À\u0003Ï÷÷÷¼!n3Êãüü|-\u0010R.µ¹eøf\u0015µàäää/\rÁÐÊ1>GòXgHKö¶±\u000f´} 5È½\u0004¤(MÔ/EÙK-¤(\u001b©¥Ýn³å »¹¹d2¹F8\u001cæ­è!C\u0002¹ZZ­\u0016\u000fEý\u0016\f\u00065Ý\u000f!El¦\u0016\fWAÖ#\b³¥{\tHQ \u001bª\nôg·'û(!EÒð'È®®®\u001dÝC\u0014\u0005Âð§(\u0003\u0005\u0002\u0001fEûS¢ Ï¯5RK£ÑZ­Æ¿dÏm¢\u0012ü·øñ~yy\t>o+ggg0\u0018\fØRÚo\u001b¤¸KHqâî\u0000Ý\u0017¶kåPë0²;\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h8.5L19 7.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/><path d=\"M14.5 3v4.5H19\"/><text x=\"12\" y=\"17.6\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"4.6\" font-weight=\"700\" fill=\"#1f2937\" stroke=\"none\">JSON</text></svg>\n"
 
 /***/ }),
 /* 49 */
@@ -12512,13 +12591,13 @@ module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u
 /* 53 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÂ\u0000\u0000\u000eÂ\u0001\u0015(J\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0001ÕIDATXGÍKNÃ0\u0010[ÒG\nBM\u001fBì»=KÀ\u00118\u0004\u0007@}í«.¸\u001d`Ç&|ä0q'M[_úÄ\u001eg~\r®ìNç­àª\u001cI1qUË¤h*ÆÝÄXÔJKA­´d_Æã1A3ÔIÛï÷ÝÁ`puð\u0010ù¯×k^Õùpi\u001fòÅ,·L§S\u000eæ½5\u001c\u000e¯\u0007÷#!å.²[!JÓôÐ=(\u0012\u0002ª±Ènù\nC·óì¡:V«\u0015ieîQahD¸L$ÉÔÊ\u001aU\u0018ê\u0015\u000f29\u0014³Ü¦na¨K¸|$¶[0\u0010\u0012µ/¨RÐ\u0017Û-)\fõ\t=µ\u0004}À;¼Á+¼À3<@¥P\bn·\u000e65ª,År¹4±3\u001aî\bí\u001b2,\u0016Ïù|þÈó¿1ô¡'Û7Ä\u0006ÿ&Ù=¡=CfS\u0013K±©_C\u0001UøRó³7§}\\Cî\u0015EÊ\u0018*ÆdB(¨,ÖvÂP£C»¸Y¤0d¾è\u000bª\u0014w©»ÚZ¤0\u0011.ch61­¯Haèpþ\u000bÚf³aJÏ×°2p>C¾]q±â? 4öÇ@ívË«Ó9íO»\u000feYFÐç|±Úívi$§uèTTi±P¥%ÆB\u0018\u0013©âÝMh¼ó\u0003Z\u001b-Úû\u000b\t;\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"M13 6l6 6-6 6\"/></svg>\n"
 
 /***/ }),
 /* 54 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÃ\u0000\u0000\u000eÃ\u0001Ço¨d\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0001¹IDATXGÍ»*A\u0010@\u0007\u0005\u0003C3E\u0014|%b¤øDÌ\u0014?ÀÀØX\f\u0014\r\f\u0014Á?ðWk«Ûs§«je·ÞàÀôî>Å&\u0000ð§PeLT\u0019\u0013UÆD1QeLT\u0019\u0013UÆD¯×\u000b&\tÌçsb69ôû}Ü&Ïù@£Ñ\bß$_ÂÏøBµZM\fÀ1_j³ÙÀjµú\u0011Ëå\u0012\u001e\u0007æÜ¶³H%¢×ëaµ¹ É\u000eb·Ûaµ¹ É\u000eâù|bµ¹ É\u000ew\rBd\u0007CÁ»\u0006!Þï·8h(\u0016P­V¡R©ür¹\fB\u0001snÛ Äù|\u0016Ã\u0018ø¾P\b±Ýn?\u001d¦Ûíùj4\u001aD³Ù$Z­VJ»Ý&:Î·0{óù|ÚH\u0007±L§Sgñx\u001a\u0012óÈz\fCj\u0018Ä@õzÝÙl}ÖùÆ6¨]Èl¼Ýn¨äWóÉ~¿§Å\u0019Ä¿¹\\\u000e®\u000bm¤-!ØF»\u000emd\u0002Õb±ÀGH®×«sOJ¥\u001258Rúÿ\u001c\nÛà8ûý\u000e§Ó\t\u001f!\u0019\f\u0006â\u0012_¬×kjh¨ÒÀ/ñ\toeQ¥áx<ÂårñÊápÀ«õE1QeLT\u0019\u0013UÆD1QeLT\u0019\u000fH>\u0000æ\u001d¨\u000eZ{l©\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z\"/></svg>\n"
 
 /***/ }),
 /* 55 */
@@ -12530,19 +12609,19 @@ module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000\u0
 /* 56 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÂ\u0000\u0000\u000eÂ\u0001\u0015(J\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0002|IDATXGíÍ«qQ\u0014Æï@>&(Å\f\u00180!ÅÄ\u0011\u0003\u0006R2¡$R\"å£D¾\r\t\u0013EÊ¸îY«wïws÷«¼ù\u001aÜÁ/ëÙ³×c³ý\u0005\u0000\u001ftðH\u0007ßZ(ò\u001d¨2¨Æø*T\u0019TBbx&²~¼ ¡1ôû}¸\u0005óiév»P¯×¡ÙlB§Ó!ïh4õz­|ý×§íGc*¡10ý/OK(\u0014\u0002³Ù\f&\tt:\u001dyñ\u0013µÓéñx¬Øpøç<¼ !\u0018ðWa\u001dÇ¬\f]§e¿ßÃr¹Éd\u0002Ãá¼¸R±XáÊ¡OìÇà\u0005\tÁ`}«ñ½ôz=\náPý\u0018¼ !\u0018\u0011H;§ØÁ\u000b\u0012á\u0019pep>&\u0010>;ø`L |\u0015àîN§T÷cð`xF J¥\u00026¿Ä~\f^\u0018¬\u001f/Hü\u0006ú\rt\u001bY?^øä@ét\u001a\u0002\u0000\\.\u0017Ò P(ÛíÓé¤È;\u0003e³Yðù|p<\u001eI?r¹\fv»\u001dv»\"ï\fÏçÁãñÀáp ý\bðMm±X`>+òÎ@Åb\u0011\\.\u0017ÿ5 ÝnÁ`ø¿ÿ²R©\u0004\u000e\u0003¶Û-éG ý;\u0012û1xAB0T«U°Z­0\u0018\fH?\u0002< á\nµZ-EÞ\u0019¨ÑhÐÙ%\u0012@.L&\u0003©T\nÉ$$\u0012\tÀ]§å|>ÓÊ®V+:?ãàíÂ#¬^¯Ùl¦Øî\f´X,\u0000\u000fë¸M½^/øý~\b\u0006\u0010\u000e!\u001aÒäì:-\u0018\u001co7>ÀF£æÄA»ùÄ~|L%$\u0006|g0®×+!~/c³Ù\u0000>µZn\u000f®\u0010»KÜ$²~¼ !1<\u0013Y?^øcx5ª\f*¡1¾\nU\u0006Q|\u0002ÒÁw\"\u001d|\u001fðõ\r\u0016½4®ZõY\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5\"/></svg>\n"
 
 /***/ }),
 /* 57 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÁ\u0000\u0000\u000eÁ\u0001¸kí\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0002²IDATXGí±K2q\u0018ÇÅ!u(\u0002ApilJ¡!TBÄ\bjpQÿÄE\u0004ÁA\u0010LPt\f\u001a*¢\u0004­¥Át\u0017ÁÉ­ÀÁE\u001c\u0005çç½çÇû\u001cw?ðz÷\u001aúÁ»ûÞÝ÷ûõîÔßY\u0000àGÁfÂfÂZÉ$8\u001c\u000e°Ûí\u000b±²²\u0002N§\u0013nnn\u0014[>\u000baEâàà@9Â²tnoo\u0015{>\u0015\tÙhY¸ÝnÅþLN$d£e±¶¶¦ØÉl´,Ö××\u0015û/29Å?\u0017ÚÙÙ··7x||ûû{¸¸¸X,&L].\u0017<??×ëUl6\u001bt:\u001du\u001b999f³\t­V\u000b*¸]\u000b\u0015Íf\u0010Fáøø\u0018\"\b\f\u0006\u0003H§Ó¢\u0010^¯§c!\u001c´]¯×áéé\t\u0002\u0000lnnB6Ñh´x!\n@\u001a\u0006<<<¨p}ÚBáp\u0018ºÝ®î\\äõõ\u0015\u000e\u000f\u000fÅa\u001c¬HP!«Õ*ØØØ÷÷w8==U\u000bíîîe0\u0018Ô\u0015*Ëp~~®+C,t´£ßïC±X\u0014¦T\b×ïîî`:ê\nÕj5¨V«b\u001d\u0019Çb\u001fR©\u000b6\u0015\tî\u0011ÚBÈÇÇ\u0007¼¼¼¨Z\"v»­î'ð¹Êçóâ0\u000eV$¾Sn\u001d\u000eÜ^]]áp\bLFwÎçççÿ)är9æñxÄ×Æd2B¡`þ\u000f#>[øÿEÛ¦\u0017ù-4ßBóøq\u00109`EB61Êöö¶r:ï9\u000fV$ä £\\__+§åèè\bâñ¸½½=1¿¢\f\u0019V$ä £\\]]RÜ>\u0015È9ZXÍð*Èúþþ¾bËg\u0011¬HÈFá\náMöç`EBkø\u001däB¡PH±ã3dX Ãï¢-ôwZÂús°\"J¥tAF¹¼¼\u00143FØËó`E-øiñ­ÁçóßïËÖÖx=}ÂfÂfÂæ\u0001?eC\u0019\u0013\u0004Ï^Â\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h8.5L19 7.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/><path d=\"M14.5 3v4.5H19\"/><text x=\"12\" y=\"17.6\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"5.6\" font-weight=\"700\" fill=\"#1f2937\" stroke=\"none\">PNG</text></svg>\n"
 
 /***/ }),
 /* 58 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÂ\u0000\u0000\u000eÂ\u0001\u0015(J\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0001îIDATXGÅMNÃ0\u0010Û&Í\u000f\b5ý\u0011bß-ìYr\u0004À!8\u0000êß¾êÛq\tvlÂ<'.öxRì¨rô%£Ì³óäºrFu]+¸ôóØü\u0015L¦)&ÍE\u00107Æ¢S9\u0006Ì1\u0018eY69Nã6ÇYªÙ!>Él6£Üó¡¤v»\u001dfSð^\bJyOÊO|Åbq\u000eÓ´í~\bÐ¸([UyJ\u000f6WÅD÷û\u0000M(Ðª<¤\u0007òU1Ñ>@X¡RU\u0017¤\u0007l·['\u0000G{û DÒ¦reçó¹ór\tsL(\u0010VÈùÛCÚä³*&z\\\u001f \u0002%ªbÁwULÌ\u0017\u0002¥\u0014hªªVh®ùP kSãaUa<\u0012/Ä+ñF¼\u0013\u001fÄ'\u000fÀÆeYÞ£Øl6|âhXV«ÕÓz½þÒÍ!à)Ð·n\u000e\u0015~²\u0007\u0014´èæc`\u0005¢M«ªÕ\u00156u0<uÚ£1Øß\u001e\u0017)æÒ!Ú9>\u0014È9:¸©ë3£\u000b>>\u0004hJ¬£C2\u0002ßÕâãB\u0010¨RU+É¨ñY->&\u0004\b\u001fh7ªj%\u00199ËåÒ\t¢áÞ\u0010 \u0004:ojÉÔÅ~¿wÂ4SÈ~\u001f >ò3U$ÓðÕâý\u0010 lhë´ïÃáp¸N $IÒãñX¨4$É\u0014BUUt{>±\u0010%\u0019c!J2Æ¢¹\u0018âØ\u000f£\u001eý\u0002\u0019-Ú>üÙã\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 12H5\"/><path d=\"M11 6l-6 6 6 6\"/></svg>\n"
 
 /***/ }),
 /* 59 */
@@ -12590,7 +12669,7 @@ module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000´\
 /* 66 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÃ\u0000\u0000\u000eÃ\u0001Ço¨d\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0000þIDATXGÍÍ1\u000e\u0003!\u0010CÑ\u001c$eî³È\u0005Ò`>bÙeDW`1ö«òW0<\tÃ0<\tÃ+¾ïO\u0019ñ¿+0\u001c¡ñ\u0019ïÁÐØ\nï\u001bÁ0¢ò»¼`XQéS¾á0\u0014*ÛÅ·\"\fvò½\nC*ØÍ7«. ã,¾-]@Y|[º\u000e³ø¶4\u000f:Ê\u0016÷¥yÐA¶¸/Í\u000e²Å}i\u001et-îKó lq_\u0007\u001ddûÒ<è [Üæ!tÅ·¥\u000bè0oK\u0017Ða\u0016ß.\u0010:ÞÍ7+\f©`7ß¬0\u0014*ÙÅ·\"\f+*{Ê7\u001c\u0011ÞåÝ\u0004CGå«¼s\u0004Ã\u0011\u001añ\u0019\f¯ ñÊÿ®Àð$\fOÂðòú\u0001á²\u0004M×LÄ\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"7.5\" fill=\"#e5484d\" stroke=\"none\"/></svg>\n"
 
 /***/ }),
 /* 67 */
@@ -12638,25 +12717,25 @@ module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000´\
 /* 74 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000#\b\u0006\u0000\u0000\u0000ü\u0005¨ \u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÃ\u0000\u0000\u000eÃ\u0001Ço¨d\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0002 IDATXGÍïKSq\u0014Æ¿äÏ\u001a FsAB\u0011ú\"\bÔ`Sæ,üi?bÍEX¨ÛÐÌ¦L¯s)º\u0017Ñ«þ³§ãlzï¾Ç²nøõÅçrÏsöçìÞË½\u0002À\u0015UÂ*aE°¢JXQ%¢£§\u0011\\\\ZÒÎ\bìühnn¢µÄ òÍ\rá¬«a*ðiµ{÷m{{\u0007ñxüÐßÿ$3Ã(ºQÀrd\u0016hiuJý 3\u0004'På,ÂXÒ\u0004\u001c®rÖfÈjc(þ¥°\u001f54Tb\u0002\u0019n\u0016Â?÷¬ü¼$¬È\u0011ÿ¾Bµ\u000e\u0019ty¹ÀT®\u0015çcØÛGV~Þa°bÞ6\\¼lÂ8¬\u0005Yè\u001dl%\u001b?ë¨\u0018\nïX?ý3\u0014Ægµ ëù\u0005R\u0011=/ª¥°ß-ð|´\u0016Á·ðÏ`Ü7\bïøSubh¤ö¡²ê|)T\u0015Á­vÒª\u000blS\u0005\u001fVK!Ü£QYY\u0005Ãñ\u001f¨«®\u001e-\u000f\u001e¢³£\u000bµ®\nddñá\u001cs\rüeÙù\tß-bCõ¤Ó+¤»¯,\u0007^Ã 3<ê¹'\u0005r\\-´âýÔ+²ðsXñ(|¦OÅm{¡\u0014ÈQßhGl{lü,=¬x\u0018\u0003îNäÙ2¥ÀTÎÛ²1äé&\u000b?'\u0010ðcqõ\rÊ=IÐ\u0013ÝZ³á\u0014ÈQVQÐ\u0014ÙøYz4m=áYOSiì\u0019]Æ'_âÊõ?¿\n,çè|ÖB\u0016£ÿ(Äb_÷çcïH:è%\u000e­í÷No`} ÇÙ\fô{Ì.\u0016¿|2Ì\rF¼$ïõÄM{¡©¹'±°;/IMU$\u0016*±çI\r\u0015,|{\u000bí\u001eT _f92KÒ/=yrD£\u001bûË¬m,tÐ3üð¸Ð4-±ÌæNJcÏP\u001c\u0017@\u0000¡ÈG:{ \u001aVT\u0007ÄO\u0011î\rf\u0002Î{\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h15L4 12h15L4 18h15\"/><path d=\"M16.5 16l2.5 2-2.5 2\"/></svg>\n"
 
 /***/ }),
 /* 75 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0001sRGB\u0000®Î\u001cé\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000b\u0012\u0000\u0000\u000b\u0012\u0001ÒÝ~ü\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.134\u0003[z\u0000\u0000\u0003IDATXGíØ_HSq\u0014\u0007pû§E%\"\u0016\u0006Ö¨P\u0012\u0019ø'2\u0014lµ|iD\u0014a\u001e61E}hÈB3§àò\u001f² èEèÏ[OQø¦S\u0011©Ã\u000ff/\u0005Õé{~xå¶~ÎÝy\b\u000f|\u0018÷rÏùýî»°­\b!\u0015\"ÅÑÆÄ.¸\f¯`\u001f\b\u0014c@°\u0004\u000fà$è\u0015Gá\u000ex×`û!`¼\u0007åbÅG°A(Sãi\\×ð\u0013Ôu¿À^ø+ÎÀiØ\u0003Ûà\bðH\u001bÇê\u0003.ÀS{\bÁLí\u0018¨§Á¿»p\u001dNÀ\u000eØ\tF¸\u0004+ñ\u00188é;ð4îC\u0011ðàßäËeþSS¦ñ\u0014ÞzñíÀuC\u000e¸à\u001d|\u0005^Û\r+¡4$Ã\tÈ\u0005®\u0001\u0017T\u001fó`\u0003p\u000eoÎq\b.B=ð¤?l\r\u0016tC2\u000bÀ{â6ð¼p\u0014¡\u001aÃ'ø\u0005²|u5ä\u0017öß°ZéÚ\u001e¶\u001aZ~\rEFFRzz:Y­V²ÙlâSQ\\\\L¹¹¹(ÍUÑ¯!Á@UUU4>>N\u001e&''WðñÐÐ\u0010åååIsUôk(>>ZZZhiid1;;KeeeÒ\\\u0015ý\u001aJHH ÖÖÖU\u001b§\ni®~\rEGGSvv6555Ëå\u0012ÍuuuQoo/õ÷÷sf³Y«\u0012zCáááETRRB¥¥¥T]]MmmmÔÙÙIuuuO\u0019\u0019\u0019Iiii\u0014\u001b\u001b+­¥\u0012zC|W566Òðð0ÍÌÌÐÔÔ\u0014MLLÐèè¨ø\u001c\u001c\u001c¤\u0002in\u0000¡7\u0014\u0015\u0015E===äõzwÉ122\"&&Ë\r`}\r\r\f\fÍ*±±1ª­­æ\u0006\u0010zC\u0011\u0011\u0011d±XÈn·SCC\u0003Õ××¯àcÞS¼d¹\u0001hkÈd2'oee¥¸\u001d\u000exöðFæ»JÑÞÞNÍÍÍTSSCåååâú¢¢\"2\u001aÒº*Ú\u001aâ[ÚívÓÂÂø©øa7==-ÄþøüÜÜ\u001cù|>q=o~¾#euU´5ÔÝÝ-\u0012\u001bò¤îëë£ÅÅÅå%´\u0005O:Y]\u0015m\råääÓé\u0014{D½gÖÒÑÑ!6;?HeuU´5\u0014\u0017\u0017'6fJJ\n%''\u0007-55(&&FZWE[Càßnß2\u000bá\u001e|o KÒÓ\u000f\u0018\u0001(TX5vÃ)¸\u0001`\u0004¸¬p0ø5É\u0003ÏÀ\u000egaÝÿ®p\u0001\u0013Ü\u0004~Uæ\u0005V{\u0011äÿ\u0002^À-°ÀAØà.\u0003p\u0015øµ_³ÿ\b\u000bû\rÀ!ú4w)ý\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6.5c-2-1.5-4.5-2-8-2v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2z\"/><path d=\"M12 6.5v13\"/></svg>\n"
 
 /***/ }),
 /* 76 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÁ\u0000\u0000\u000eÁ\u0001¸kí\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.12C\u0004kì\u0000\u0000\u0002÷IDATXGíÏ+\u0004a\u0018Ç·ü(\u0012VÉ\u0005E!\u0007¤M¤²¥(\u0017IB.þ\u0000ÉaS\u000e\u001c\u001f99(å@\bÑöæàê´).JJ}½Ïg}{¶\u001dfj\u001dL}ÚçýÎÌ÷ûÌ»ïìÌ\u0000ü)T1¨b6QE7³³³ÈÏÏG^^/rssQZZýý}c«g\u0011ª(ôõõ#Bspp`ìõLU\u0014l£ ¨¨¨0öi25Q°¢¨¨ÈØ§ÉÔDÁ6\nââbc&S\u0013\u0005Û((|5T__­­-\\__ó'IO$\u0012\u0018\u001d\u001duBÛÛ[pÝÝÝíím\\^^bww\u0017ýýý¬ûjèýý\u001dÑh\u0014ÂÛÛ\u001b\n\n\n°ººããc\u000e\u0010ÆÆÆðððÀõÈÈ±\u0000VVVP]]ÞÞ^\u001eÏÌÌü¾¡¶¶6<>>¦Ò\u0015·¶¶¢°°Ð\u001c\u0002þ}}ggg\u0018\u001f\u001fçfPfD\u0018\u0018\u0018ÀÉÉ¿\u0019:::Âýý=_éððpJÀÅÅ\u0005&''¹þ\u000eáºªª\n)ÇºñÕ\u0010ÑÓÓõõu#¨¬¬d}hh\b§§§\\/..bccë\u0006¼¾¾rMÌÏÏó¹´}||ü¾¡\tLOO;Æ\u0004.--9ãççgþ¡»¹¹q\u0016|NN\u000e¯µºº:ç8¢¹¹\u0019///¿o\u0016r<\u001eGMMcº³³Ã[ÆôUÒ\u001dtwwçhD,\u0016ÃÕÕ\u0015ß\u0000¢ÍÍÍáééÉßW¶¼¼ÌÓ/Ûææ¦\u0013@±înRX[[C2äý´£©©Éÿ\u001a\"ÊËËú§Ãáq \r\u0005ÉCøo(\u0013®!ÂÎ\u0012TQ°M¼ÒÒÒbN×=3¡\u001dä½½=s:Bô¬£§¿\u001bz.\u001e\u001e\u001eò~\rU\u0014ì ¯Ð£ÒöE\"\u0011c­ç\u0011ª(Øf^¡h\u0016lýû%MÍ\u0012TQ°\r½¢5D¯³¶¿*\nnÃ`7ÔÕÕeìô\f\u001bU\u0014Äð§¸\u001bêìì4Vº¿*\n\u000b\u000b\u000b)A^¡÷núR[[kltït¨¢\u001bºÚ\u000eÐ\u000b{{{F\u001a\u001b\u001bùßíã\u0015UÌ&ªMT1{ ô\u0005ñZ\u0001\nÂRÊ\u0015\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h8.5L19 7.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/><path d=\"M14.5 3v4.5H19\"/><text x=\"12\" y=\"17.6\" text-anchor=\"middle\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"5.6\" font-weight=\"700\" fill=\"#1f2937\" stroke=\"none\">SVG</text></svg>\n"
 
 /***/ }),
 /* 77 */
 /***/ (function(module, exports) {
 
-module.exports = "PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0000$\u0000\u0000\u0000$\b\u0006\u0000\u0000\u0000á\u0000\u0000\u0000\u0000\u0004gAMA\u0000\u0000±\u000büa\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u000eÀ\u0000\u0000\u000eÀ\u0001jÖ\t\u0000\u0000\u0000\u0019tEXtSoftware\u0000paint.net 4.0.134\u0003[z\u0000\u0000\u0001\u0003IDATXGÍá\n\u00021\f}ÿÇ\u0015Aü5ï¦$a;fOøä\u0012Ú¯°[kíRØ²\u0012[VbË\fÇïüKA\u001e\f+è\bäÁ°\u001e@\u001e\f+è\bäÁ°\u001e@\u001e\f+è\u001fy\u001e¼Èá\nØ²\u0012[ÎçN£NÄ3TA-g¨<:\u0011[ÎPy\u0006u\"¶¡ò\fêDl9Cå\u0019ÔØ²\u0012[VâËïÓþ\u000bºa²°\u001bºa²°\u001bºa²°\u001bºa²°\u001bºa²°ÇÁýü¦Û\u0018®-+áðyÊ%¢>ï;\u0014d8CÔó}\fgúp¾ïPá\fQ\u001fÎ÷\u001d\n2!êÃù¾CA3D}8ßw´¨ÆØ²v{\u0003DT\u001dXrV \u0000\u0000\u0000\u0000\u0000IEND®B`"
+module.exports = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-4 -4 32 32\" width=\"64\" height=\"64\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12h18\"/><circle cx=\"7\" cy=\"12\" r=\"2\" fill=\"#1f2937\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"2\" fill=\"#1f2937\" stroke=\"none\"/><circle cx=\"17\" cy=\"12\" r=\"2\" fill=\"#1f2937\" stroke=\"none\"/></svg>\n"
 
 /***/ }),
 /* 78 */
@@ -14495,7 +14574,7 @@ exports = module.exports = __webpack_require__(10)(undefined);
 
 
 // module
-exports.push([module.i, "@charset \"UTF-8\";\n\nbody, input, textarea, select, text {\n  font-family: \"Segoe UI Web Regular\",\"wf_segoe-ui_normal\",\"Segoe UI\",\"Segoe UI Symbol\",\"Myriad\",\"Calibri\",\"UnDotum\",\"Optima\",\"Tahoma\",\"Century Gothic\",\"Helvetica Neue\",\"BBAlpha Sans\",\"S60 Sans\",\"Arial\",sans-serif;\n  margin: 0px;\n}\n\na {\n  text-decoration: none;\n  color: #626262;\n}\n\na:hover {\n  text-decoration: underline;\n}\n\n.img_btn_enabled {\n  filter: grayscale(0%);\n  cursor: pointer;\n  opacity: 1;\n  transition: all 0.3s ease;\n  border: 1px solid #CCCCCC;\n  margin: 2px;\n  border-radius: 5px;\n  -webkit-box-shadow: #FEFFFF 0px 1px 1px;\n  -moz-box-shadow: #FEFFFF 0px 1px 1px ;\n  box-shadow: #FEFFFF 0px 1px 1px ;\n  -webkit-border-radius: 5px;\n  -moz-border-radius: 5px;\n  display:inline-block;\n  background-color: #f4f5f5;\n  background-image: -webkit-gradient(linear, left top, left bottom, from(#f4f5f5), to(#dfdddd));\n  background-image: -webkit-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: -moz-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: -ms-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: -o-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: linear-gradient(to bottom, #f4f5f5, #dfdddd);\n  filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#f4f5f5, endColorstr=#dfdddd);\n  user-select: none;\n}\n\n.img_btn_enabled:hover {\n  border: 1px solid #ff0000;\n  background-color: #d9dddd;\n  background-image: -webkit-gradient(linear, left top, left bottom, from(#d9dddd), to(#c6c3c3));\n  background-image: -webkit-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -moz-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -ms-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -o-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: linear-gradient(to bottom, #d9dddd, #c6c3c3);\n  filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#d9dddd, endColorstr=#c6c3c3);\n}\n\n.import-button-container {\n  position:absolute;\n  left:0;\n  top:0;\n  width:100%;\n  height:100%;\n  margin:2px;\n}\n\n.import-button {\n  margin-top:20px;\n  margin-bottom:10px;\n  margin-right:6px;\n  position:relative;\n}\n\n.import-button:hover {\n  cursor: pointer;\n}\n\n.import-button:hover img {\n  border: 1px solid #f00;\n  background-color: #d9dddd;\n  background-image: -webkit-gradient(linear, left top, left bottom, from(#d9dddd), to(#c6c3c3));\n  background-image: -webkit-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -moz-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -ms-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -o-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: linear-gradient(to bottom, #d9dddd, #c6c3c3);\n  filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#d9dddd, endColorstr=#c6c3c3);\n}\n\n.img_btn_disabled {\n  filter: grayscale(100%);\n  cursor: default;\n  border: 1px solid #cccccc;\n  border-radius: 5px;\n  -webkit-box-shadow: #FEFFFF 0px 1px 1px ;\n  -moz-box-shadow: #FEFFFF 0px 1px 1px ;\n  box-shadow: #FEFFFF 0px 1px 1px ;\n  -webkit-border-radius: 5px;\n  -moz-border-radius: 5px5px;\n  margin: 2px;\n  user-select: none;\n}\n\n.filter_header_icon {\n  cursor: default;\n  border: 1px solid transparent;\n  user-select: none;\n  border-radius: 5px;\n  -webkit-box-shadow: #FEFFFF 0px 1px 1px ;\n  -moz-box-shadow: #FEFFFF 0px 1px 1px ;\n  box-shadow: #FEFFFF 0px 1px 1px ;\n  -webkit-border-radius: 5px;\n  -moz-border-radius: 5px5px;\n  margin: 2px;\n}\n\n.intro_btn {\n  width: 36px;\n  height: 36px;\n  float: left;\n}\n\n.text_input {\n  margin: 0px ;\n  line-height: 18px;\n  font-size: 14px;\n  padding: 9px;\n  border: 0;\n}\n\n/* This css rule is TOO broad, it makes it difficult to add new elements */\ninput {\n  display: block;\n  float: left;\n}\n\n/* Undo global input changes */\n.offline_image_cb,\n.add_image_popup input {\n  display: inline;\n  float: none;\n}\n\nlabel.option_rb > input,\nlabel.menu_rb > input,\nlabel.nav_cb > input  { /* HIDE RADIO */\n  visibility: hidden; /* Makes input not-clickable */\n  position: absolute; /* Remove input from document flow */\n  height: 0px;\n  width: 0px;\n}\n\ntext {\n  color: #666;\n  -webkit-user-select: none;\n  -moz-user-select: none;\n  user-select: none;\n  -ms-user-select: none;\n  cursor: default;\n}\n\n#footer {\n  bottom: 0px;\n  left: 0px;\n  position: absolute;\n  z-index: 1;\n  background: #F2F2F2;\n  border: 1px solid #999;\n  text-align: right;\n  vertical-align: middle;\n  width: 100%;\n  height: 25px;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n  user-select:none;\n}\n\n#footer_left {\n  bottom: 0px;\n  left: 0px;\n  z-index: 1;\n  text-align: left;\n  vertical-align: middle;\n  margin-right: 0px;\n  height: 25px;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n  float: left;\n}\n\n#footer_right {\n  bottom: 0px;\n  right: 0px;\n  z-index: 1;\n  text-align: right;\n  vertical-align: middle;\n  margin-left: 0px;\n  height: 25px;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n  float: right;\n}\n\n.control_div {\n  background: #F2F2F2;\n  border: 1px solid #999;\n  z-index: 1;\n  box-shadow: 2px 2px 2px #888888;\n  border-radius: 10px;\n  text-align: center;\n  vertical-align: middle;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n}\n\n.ui_label {\n  margin-left: auto;\n  margin-right: auto;\n  position: absolute;\n  text-align: center;\n  vertical-align: top;\n  font-size: 12px;\n}\n\n#menu_div {\n  left: -50px;\n  top: 50%;\n  width: 34px;\n  margin-top: -166px;\n  position: absolute;\n  padding: 5px;\n}\n\n.menu_label {\n  font-weight: normal;\n  font-size: 10px;\n}\n\n.menu_hr {\n  margin-bottom: 0px;\n  margin-top: 5px\n}\n\n.menu_rb {\n  float: left;\n}\n\n.menu_rb > input:disabled + img{ /* IMAGE STYLES */\n  cursor:default;\n  opacity: 0.3;\n}\n\n.menu_rb > input:enabled + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border: 2px solid #ccc;\n  cursor:pointer;\n  opacity: 1;\n}\n\n.menu_rb > input:enabled:hover + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border-bottom: 2px solid #666;\n  border-right: 2px solid #666;\n}\n\n.menu_rb > input:enabled:checked + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border-bottom: 2px solid #f00;\n  border-right: 2px solid #f00;\n}\n.menu_rb > input:enabled:checked:hover + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border-bottom: 2px solid #f00;\n  border-right: 2px solid #f00;\n}\n\n#menu_div input {\n  margin-top: 5px;\n  margin-bottom: 5px;\n}\n\n\n#export_formats .img_btn_disabled, #control_panel .img_btn_disabled{\n  opacity: 0.3;\n}\n\n#filter_div {\n  left: 56px;\n  top: 50%;\n  margin-top: -166px;\n  padding: 5px;\n  position: absolute;\n  min-width: 280px;\n}\n\n.filter_div_section {\n  position: relative;\n  clear: both;\n}\n\n.filter_div_header {\n  float: left;\n  width: 44px;\n  margin: 5px;\n  top: 50%;\n  transform: translate(0%,50%);\n}\n\n.filter_div_header text {\n  margin-left: -5px;\n}\n\n\n.filter_label {\n  display: block;\n}\n\n.filter_select {\n  margin-top: 5px;\n  width: 225px;\n  font-size: 10px;\n  border: solid #999 1px;\n  cursor:pointer;\n}\n\n.filter_select option:focus {\n  background-color: #000;\n}\n\nselect > option:focus:active {\n  background-color: #000;\n}\n\nselect > option {\n  background-color: #fff;\n  color: black;\n}\n\nselect > option:hover {\n  background-color: #999;\n  color: white;\n}\n\n/* The view options (top) and the scene bar (bottom) share one width: they leave room for the\n   side controls, grow with the window, and stop at a common maximum. */\n#option_div,\n#navigation_div {\n  left: 70px;\n  right: 70px;\n  width: auto;\n  max-width: 980px;\n  margin-left: auto;\n  margin-right: auto;\n  box-sizing: border-box;\n}\n\n#option_div {\n  top: 10px;\n  display: flex;\n  flex-wrap: nowrap;\n  justify-content: center;\n  overflow-x: auto;\n  overflow-y: hidden;\n  position: absolute;\n  padding-bottom: 5px;\n  padding-left: 0px;\n  padding-right: 0px;\n  padding-top: 5px;\n  user-select:none;\n}\n\n.option_rb {\n  margin-top: 20px;\n  vertical-align: top;\n  display: inline-block;\n  text-align: center;\n}\n\n.option_rb > input + img{ /* IMAGE STYLES */\n  cursor:pointer;\n  border: 2px solid transparent;\n}\n\n.option_rb > input:enabled:checked + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border-bottom: 2px solid #f00;\n  border-right: 2px solid #f00;\n}\n.option_rb > input:enabled:checked:hover + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border-bottom: 2px solid #f00;\n  border-right: 2px solid #f00;\n}\n.option_rb > input:enabled:hover + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border-bottom: 2px solid #666;\n  border-right: 2px solid #666;\n}\n\n.option_rb > input:enabled + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border: 2px solid #eee;\n  background-color: #fff;\n}\n\n.option_rb > .img_btn_enabled {\n  background-color: #fff;\n  background-image: -webkit-gradient(linear, left top, left bottom, from(#fff), to(#fff));\n  background-image: -webkit-linear-gradient(top, #fff, #fff);\n  background-image: -moz-linear-gradient(top, #fff, #fff);\n  background-image: -ms-linear-gradient(top, #fff, #fff);\n  background-image: -o-linear-gradient(top, #fff, #fff);\n  background-image: linear-gradient(to bottom, #fff, #fff);\n  filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#fff, endColorstr=#fff);\n}\n\n.option_rb > .img_btn_enabled:hover {\n  background-color: #fff;\n  background-image: -webkit-gradient(linear, left top, left bottom, from(#eee), to(#ddd));\n  background-image: -webkit-linear-gradient(top, #fff, #eee);\n  background-image: -moz-linear-gradient(top, #fff, #eee);\n  background-image: -ms-linear-gradient(top, #fff, #eee);\n  background-image: -o-linear-gradient(top, #fff, #eee);\n  background-image: linear-gradient(to bottom, #fff, #eee);\n  filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#fff, endColorstr=#eee);\n}\n\n.option_rb > input:disabled + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  filter: grayscale(100%);\n}\n\n.option_rb_label {\n  font-weight: normal;\n  font-size: 9px;\n  display: block;\n  color: #777;\n  user-select:none;\n}\n\n#rb_hint {\n  position: absolute;\n  border: 1px solid #444;\n  -webkit-border-radius: 10px;\n  -moz-border-radius: 10px;\n  border-radius: 10px;\n  max-width: 220px;\n  z-index: 1;\n  font-size: 12px;\n  padding: 5px;\n  font-style: italic;\n  background-color: #444;\n  color: #fff;\n  -webkit-box-shadow: 2px 2px 4px #888;\n  -moz-box-shadow: 2px 2px 4px #888;\n  box-shadow: 2px 2px 4px #888;\n}\n\n.rb_hint_left:before {\n  content: ' ';\n  position: absolute;\n  width: 0;\n  height: 0;\n  left: -15px;\n  top: 10px;\n  border-width: 10px 15px 10px 0;\n  border-style: solid;\n  border-color: transparent #444;\n}\n\n.rb_hint_right:before {\n  content: ' ';\n  position: absolute;\n  width: 0;\n  height: 0;\n  right: -15px;\n  top: 10px;\n  border-width: 10px 0px 10px 15px;\n  border-style: solid;\n  border-color: transparent #444;\n}\n\n.rb_hint_rep_highlight {\n  font-weight: bolder;\n  color: #2DAAE1;\n}\n\n.rb_hint_scale_highlight {\n  font-weight: bolder;\n  color: #E94E1B;\n}\n\n.rb_hint_layout_highlight {\n  font-weight: bolder;\n  color: #94C11F;\n}\n\n#hint_div {\n  right: 15px;\n  top: 20px;\n  height: 34px;\n  position: absolute;\n  padding: 5px;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n}\n\n.introjs-hints a {\n    margin-left: -15px;\n    margin-top: -30px;\n}\n\n.introjs-hint-dot {\n  border: 10px solid rgba(255,165,0,0.7);\n}\n\n#export_div {\n  text-align: center;\n  position: absolute;\n  padding: 5px 5px 5px 5px;\n  vertical-align: middle;\n  top: -70px;\n  left: 10px;\n  right: 10px;\n  width: auto;\n  max-width: 650px;\n  margin-left: auto;\n  margin-right: auto;\n  user-select:none;\n}\n\n#export_formats {\n  text-align: center;\n  display: inline-flex;\n}\n\n#import_div {\n  text-align: center;\n  position: absolute;\n  top: -70px;\n  left: 10px;\n  right: 10px;\n  width: auto;\n  max-width: 650px;\n  margin-left: auto;\n  margin-right: auto;\n  user-select:none;\n}\n\n#boilerplate {\n  justify-content: center;\n  height: 25px;\n}\n\n#disclaimer {\n  justify-content: center;\n  border-top: 1px solid #999;\n  border-bottom: 1px solid #999;\n  padding: 5px;\n  clear: both;\n}\n\n.boilerplate_title {\n  text-align: center;\n  font-weight: 600;\n  font-stretch: ultra-expanded;\n  font-size: 16px;\n  color: #000;\n  bottom: 0px;\n  margin-left: -17px\n}\n\n.disclaimer_title {\n  text-align: center;\n  font-size: 12px;\n  color: #333;\n  margin-left: -17px\n}\n\n.metadata_title {\n  font-weight: bold;\n  font-size: 12px;\n  color: #333;\n  vertical-align: sub;\n}\n\n.boilerplate_text {\n  text-align: center;\n  font-size: 12px;\n  font-weight: bold;\n  color: #777;\n  bottom: 0px;\n  text-decoration: none;\n}\n\n.disclaimer_text {\n  font-weight: normal;\n  font-size: 10px;\n  text-align: center;\n  color: #333;\n}\n\n.metadata_content {\n  font-weight: normal;\n  font-size: 12px;\n  text-align: left;\n  color: #333;\n  margin-right: 10px;\n}\n\n.category_element {\n  width: auto;\n}\n\ninput[type=\"color\"]::-webkit-color-swatch-wrapper {\n\tpadding: 0;\n}\ninput[type=\"color\"]::-webkit-color-swatch {\n\tborder: none;\n}\n\ninput[type=\"color\"]::-moz-color-swatch-wrapper {\n\tpadding: 0;\n}\ninput[type=\"color\"]::-moz-color-swatch {\n\tborder: none;\n}\n\n.colorpicker_wrapper {\n  float: left;\n  width: 12px;\n  height: 12px;\n  margin-right: 5px;\n  margin-top: 2px;\n  cursor: pointer;\n  border: 1px solid #999;\n  padding: 0;\n  box-shadow: #999 0px 1px 1px;\n  -webkit-box-shadow: #999 0px 1px 1px;\n  -moz-box-shadow: #999 0px 1px 1px ;\n}\n\n.colorpicker {\n  /*width: 10px;\n  height: 10px;*/\n  width: 100%;\n  height: 100%;\n  cursor: pointer;\n  /*margin-right: 5px;\n  margin-top: 2px;*/\n  padding: 0;\n  /*opacity: 0;*/\n}\n\n.colorpicker:hover {\n  border: 1px solid #f00;\n}\n\n.colorpicker_wrapper:hover {\n  border: 1px solid #f00;\n}\n\n.footer_text_left {\n  text-align: left;\n  font-size: .8em;\n  margin-left: 24px;\n  color: #626262;\n  bottom: 0px;\n  text-decoration: none;\n}\n\n.footer_text {\n  text-align: right;\n  font-size: .8em;\n  margin-right: 24px;\n  color: #626262;\n  bottom: 0px;\n  text-decoration: none;\n}\n\n#data_picker {\n  width: 100%;\n  box-sizing: border-box;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n  border-top: 1px solid #999;\n  padding-left: 0px;\n  padding-right: 0px;\n  padding-top: 0px;\n  padding-bottom: 0px;\n  margin-top: 0px;\n  margin-right: 0px;\n  margin-left: 0px;\n  margin-bottom: 0px;\n  display: flex;\n}\n\n.data_story_picker {\n  /*float: left;*/\n  flex: 1;\n  display: flex;\n  justify-content: center;\n  margin-top: 0px;\n  margin-right: 0px;\n  margin-left: 0px;\n  margin-bottom: 0px;\n  width: 320px;\n  border-right: 1px solid #999;\n}\n\n#timeline_metadata {\n  width: 100%;\n  box-sizing: border-box;\n  transition: all 0.5s ease;\n  border-top: 1px solid #999;\n  -webkit-transition: all 0.5s ease;\n  padding-left: 0px;\n  padding-right: 0px;\n  padding-top: 0px;\n  padding-bottom: 0px;\n  float: left;\n  font-size: 12px;\n}\n\n#timeline_metadata_contents{\n  width: 630px;\n  float: left;\n  padding-left: 10px;\n  padding-right: 10px;\n  padding-bottom: 0px;\n}\n\n.timeline_metadata_contents_div{\n  width: 630px;\n  clear: both;\n}\n\n.draw_timeline {\n  margin-left: 5px;\n  margin-left: 5px;\n  margin-bottom: 5px;\n  margin-top: 0px;\n  width: 320px;\n  padding-top: 15px;\n  padding-bottom: 15px;\n  height: 25px;\n  bottom: 0px;\n  right: 0px;\n  border-radius: 10px;\n  background-color: #ff7f0e;\n  border-color: #da6600;\n  background: #ff7f0e;\n  background-image: -webkit-linear-gradient(top, #ff7f0e, #da6600);\n  background-image: -moz-linear-gradient(top, #ff7f0e, #da6600);\n  background-image: -ms-linear-gradient(top, #ff7f0e, #da6600);\n  background-image: -o-linear-gradient(top, #ff7f0e, #da6600);\n  background-image: linear-gradient(to bottom, #ff7f0e, #da6600);\n}\n\n.draw_timeline:hover {\n  background-color: #da6600;\n  border-color: #ff7f0e;\n  background: #da6600;\n  background-image: -webkit-linear-gradient(top, #da6600, #ff7f0e);\n  background-image: -moz-linear-gradient(top, #da6600, #ff7f0e);\n  background-image: -ms-linear-gradient(top, #da6600, #ff7f0e);\n  background-image: -o-linear-gradient(top, #da6600, #ff7f0e);\n  background-image: linear-gradient(to bottom, #da6600, #ff7f0e);\n}\n\n.inputfile {\n  width: 0px;\n  height: 0px;\n  opacity: 0;\n  overflow: hidden;\n  position: absolute;\n  z-index: -1;\n  margin: auto;\n}\n\n#demo_dataset_picker {\n  width: 40px;\n  height: 40px;\n  opacity: 0;\n  border: 0px solid transparent;\n  cursor: pointer;\n  position: absolute;\n  z-index: 1;\n  font-size: 10px;\n  background: transparent;\n}\n\n.import_label > select + img {\n  border:1px solid #cccccc;\n}\n\n.import_label > select:hover + img:hover{ /* (RADIO CHECKED) IMAGE STYLES */\n  border-bottom: 1px solid #f00;\n}\n.import_label {\n  margin-top: 10px;\n}\n\n.demo_dataset_label {\n  border: 1px solid #cccccc;\n  width: 40px;\n  height: 40px;\n  margin-right: 2px;\n  margin-top: 20px;\n  border-radius: 5px;\n  background-color: #f4f5f5;\n  background-image: -webkit-gradient(linear, left top, left bottom, from(#f4f5f5), to(#dfdddd));\n  background-image: -webkit-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: -moz-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: -ms-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: -o-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: linear-gradient(to bottom, #f4f5f5, #dfdddd);\n  filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#f4f5f5, endColorstr=#dfdddd);\n}\n\n.demo_dataset_label:hover {\n  border: 1px solid #ff0000;\n  background-color: #d9dddd;\n  background-image: -webkit-gradient(linear, left top, left bottom, from(#d9dddd), to(#c6c3c3));\n  background-image: -webkit-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -moz-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -ms-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -o-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: linear-gradient(to bottom, #d9dddd, #c6c3c3);\n  filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#d9dddd, endColorstr=#c6c3c3);\n}\n\n.annotation_div {\n  position: absolute;\n  text-align: center;\n  position: absolute;\n  padding: 5px 5px 5px 5px;\n  vertical-align: middle;\n  left: 56px;\n  top: 50%;\n}\n\n.annotation_circle {\n  fill: #fff;\n  stroke: #f00;\n  stroke-width: 1px;\n}\n\n.annotation_line {\n  fill: none;\n  stroke: #f00;\n  stroke-width: 1px;\n}\n\n.event_annotation_line {\n  stroke: dashed .5px #aaa;\n}\n\n.annotation_frame {\n  fill:#fff;\n  stroke-width: 1px;\n  stroke:transparent;\n}\n\n.annotation_control {\n  border: 1px solid #ccc;\n  stroke-width: 1px;\n  stroke: #ccc;\n  cursor: pointer;\n  fill: transparent;\n}\n\n#caption_div {\n  margin-top: -95px;\n}\n\n.caption_frame, .image_frame {\n  fill:#fff;\n  stroke-width: 1px;\n  stroke:transparent;\n}\n\n.caption_drag_area, .annotation_drag_area, .image_drag_area {\n  fill: transparent;\n  fill-opacity: 0;\n  stroke-width: 1px;\n  stroke: transparent;\n  cursor: move;\n  box-shadow: 2px 2px 2px #888888;\n  -webkit-box-shadow: 2px 2px 2px #888888;\n  -moz-box-shadow: 2px 2px 2px #888888;\n}\n\n.caption_label {\n  font-size: 18px;\n  position: absolute;\n  display: inline-block;\n  top: 0;\n  left: 0;\n  font-weight: normal;\n}\n\n#add_caption_text_input {\n  resize: vertical;\n  display: block;\n  float: left;\n  padding: 10px;\n}\n\n.add_image_popup {\n  margin-top: -55px;\n}\n\n.onhover {\n  opacity: 0.33;\n}\n\n.onhover:hover {\n  opacity: 1;\n}\n\n#playback_bar {\n  display: flex;\n  align-items: center;\n  width: 100%;\n}\n\n#navigation_div {\n  bottom: -100px;\n  position: absolute;\n  padding-bottom: 5px;\n  padding-left: 0px;\n  padding-right: 0px;\n  padding-top: 5px;\n}\n\n.playback_mode #navigation_div {\n  width: auto;\n  left: 10px;\n  right: auto;\n  margin-left: 0;\n  margin-right: 0;\n  -webkit-transition: all 0.5s;\n  transition: all 0.5s;\n}\n\n.nav_cb > input:enabled:checked + img {\n  border: 1px solid #f00;\n}\n\n\n#playback_bar .nav_bttn {\n  display: flex;\n  flex: 0 1 26px;\n}\n\n.nav_bttn .nav_cb {\n  display: inline-flex;\n}\n\n#stepper_container {\n  height: 50px;\n  padding: 0px;\n  margin-right: 5px;\n  background-color: white;\n  border: 1px solid #999;\n  padding: 5px;\n  border-radius: 5px;\n  vertical-align: middle;\n  overflow-y: hidden;\n  overflow-x: overlay;\n  flex: 1;\n}\n\n.playback_mode #stepper_container {\n  display: none;\n}\n\n#stepper_svg {\n  height: 50px;\n  padding: 0px;\n  float: left;\n}\n\n#stepper_svg_placeholder {\n  fill: #ccc;\n  font-size: 0.8em;\n}\n\n.scene_delete rect {\n  fill: transparent;\n  stroke: #ccc;\n  stroke-width: '1px';\n}\n\n.frame_hover {\n  height: 300px;\n  width: 300px;\n  background: #fff;\n  border: 1px solid #999;\n  z-index: 1;\n  box-shadow: 2px 2px 2px #888888;\n  -webkit-box-shadow: 2px 2px 2px #888888;\n  -moz-box-shadow: 2px 2px 2px #888888;\n  border-radius: 10px;\n  text-align: center;\n  position: absolute;\n  vertical-align: middle;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n}\n\n.option_picker {\n  flex: 0 0 auto;\n  display: flex;\n  justify-content: center;\n  border-right: 1px solid #999;\n  padding-bottom: 0px;\n  padding-top: 0px;\n  padding-left: 5px;\n  padding-right: 5px;\n  margin: 0px;\n}\n\n.option_picker:last-child {\n  border-right: none;\n}\n\n#main_svg {\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n}\n\n.legend {\n  margin: 0px 0px 0px 0px;\n  fill: none;\n  position: absolute;\n  top: 0px;\n  left: 0px;\n  z-index: 1;\n}\n\n.legend_rect {\n  fill: #fff;\n  stroke: #aaa;\n  stroke-width: 1px;\n}\n\n.legend_title {\n  fill: #666;\n  font-size: 12px;\n  font-weight: bolder;\n  font-stretch: expanded;\n}\n\n.legend:hover > .legend_rect:hover, .legend_title:hover {\n  cursor:move;\n}\n\n.legend:hover > .legend_rect {\n  stroke: #f00;\n}\n\n.legend_element_g text {\n  fill: #666;\n  font-size: 12px;\n  cursor:pointer;\n}\n\n.legend_element rect {\n  stroke: #fff;\n  stroke-width: 0.25px;\n  cursor:pointer;\n}\n\n.time_elapsed {\n  fill:#aaa;\n  stroke: #aaa;\n  stroke-width: 0.5px;\n}\n\n.timeline_frame {\n  fill:transparent;\n  opacity: 0.1;\n  stroke: none;\n}\n\n.timeline_frame:hover {\n  stroke: #999;\n  stroke-width: 0.5px;\n}\n\n.timeline_facet_frame {\n  fill:none;\n  stroke: #999;\n  stroke-width: 0.5px;\n}\n\n.timeline_segment_frame {\n  fill:none;\n  stroke: #999;\n  stroke-width: 0.5px;\n}\n\n.form-group {\n  margin-bottom: 0px;\n  display:inline-block;\n}\n\n.radio-inline {\n  padding-left: 0px;\n  margin-left: 0px;\n}\n\n.radio-inline label {\n  padding-left: 0px;\n}\n\n.radio-inline input[type=radio] {\n  margin-left: 0px;\n}\n\n.unit_circle {\n  fill: #fff;\n  stroke: #000;\n  stroke-width: 1px;\n}\n\n.x_axis path, .interim_duration_axis path, .timeline_axis path {\n  fill: none;\n  stroke: #999;\n  stroke-width: 1px;\n  z-index: -1;\n}\n\n.radial_axis_tick path {\n  fill: none;\n  stroke: #999;\n  stroke-width: 1px;\n  stroke-dasharray: 2;\n  z-index: -1;\n}\n\n@keyframes dash {\n  to {\n    stroke-dashoffset: 0;\n  }\n}\n\n@keyframes undash {\n  from {\n    stroke-dashoffset: 0;\n  }\n  to {\n    stroke-dashoffset: -110%;\n  }\n}\n\n.x_axis line, .interim_duration_axis line, .timeline_axis line {\n  fill: none;\n  stroke: #999;\n  shape-rendering: crispEdges;\n  stroke-width: 1px;\n  stroke-dasharray: 2;\n  z-index: -1;\n}\n\n.x_axis text, .interim_duration_axis text, .timeline_axis text {\n  font-size: 12px;\n  fill: #000;\n  z-index: 1;\n}\n\n/* d3-axis sets its own font on the axis group; keep the app's font. */\n.interim_duration_axis, .timeline_axis {\n  font-family: inherit;\n}\n\n.event_rect {\n  fill: #8dd3c7;\n  stroke: #fff;\n}\n\n.event_rect:hover {\n  fill: #8dd3c7;\n  stroke: #00f;\n}\n\n.event_span, .event_span_component {\n  stroke: #fff;\n  stroke-width: 0.25px;\n  cursor:pointer;\n}\n\n.event_span_selected {\n  stroke: #000;\n  stroke-width: 1px;\n}\n\n.event_dropline {\n  stroke: #00f;\n  stroke-width: 0px;\n}\n\n.frame_resizer:hover {\n  cursor: ew-resize;\n}\n\n.start_end_label, .radial_axis_tick, .weekday_label {\n  font-size: 12px;\n}\n\n.facet_title, .segment_title {\n  font-size: 13px;\n  font-weight:bold;\n  font-stretch: extra-expanded;\n}\n\n.event_label {\n  fill: #f00;\n  font-size: 12px;\n  position: absolute;\n  display: inline-block;\n  top: 0;\n  left: 0;\n  font-weight: normal;\n}\n\n.event_date {\n  font: 10px sans-serif;\n  display: none;\n}\n\n.spiral_seq_number {\n  font: 10px sans-serif;\n  fill: #666;\n}\n\n.event_text {\n  font: 10px sans-serif;\n  display: none;\n}\n\n.year_cell, .day_cell, .rad_center, .day_cell_rect {\n  stroke: #aaa;\n  stroke-width: 0.25px;\n  fill: none;\n}\n\n.rad_track {\n  stroke: #999;\n  stroke-width: 0.5px;\n  fill: none;\n  z-index: -1;\n}\n\n.timeline_start_line {\n  stroke: #aaa;\n  stroke-width: 0.5px;\n}\n\n.year_label {\n  font-size: 10px;\n}\n\n.day_cell_label {\n  font-size: 7px;\n}\n\n.month {\n  fill: none;\n  stroke: #999;\n  stroke-width: 1px;\n}\n\n.time_elapsed {\n  stroke: #aaa;\n  stroke-width: 0.5px;\n  fill: #ccc;\n}\n\n.time_elapsed:hover {\n  stroke: #00f;\n  stroke-width: 0.5px;\n  fill: #00f;\n  fill-opacity: 0.25;\n}\n\n.point_event {\n  fill: #000;\n  fill-opacity: .1;\n  stroke: #000;\n  stroke-width: 0.5px;\n}\n\n.event_start {\n  fill: #f00;\n  fill-opacity: .1;\n  stroke: #f00;\n  stroke-width: 0.5px;\n}\n\n.event_end {\n  fill: #00f;\n  fill-opacity: .1;\n  stroke: #00f;\n  stroke-width: 0.5px;\n}\n\n.non_event {\n  display: none;\n}\n\n.span_line {\n  stroke: #00f;\n  stroke-opacity: 0.2;\n  stroke-width: 5px;\n}\n\n.span_line:hover {\n  stroke: #ff0;\n  stroke-opacity: 1;\n  stroke-width: 5px;\n}\n\n.arc {\n  fill: #aaa;\n}\n\n.line {\n  fill: none;\n  stroke: #aaa;\n  stroke-width: 1px;\n  stroke-linejoin: round;\n  stroke-linecap: round;\n  z-index:-1;\n}\n\n.image_div_error {\n  color: red;\n}\n\n.path_end_indicator {\n  fill: none;\n  stroke: #fff;\n}\n\n#timecurve{\n  fill:none;\n  stroke-width:10px;\n  stroke:#777777;\n  opacity: .2;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n}\n\n/* introjs overrides */\n\n.introjs-overlay {\n  background-color: #999;\n  background: -webkit-radial-gradient(center,ellipse cover,rgba(153,153,153,0.4) 0,rgba(153,153,153,0.9) 100%)\n}\n\n.introjs-helperLayer {\n  border: 1px solid #f00;\n  background-color: transparent;\n}\n\n.timeline_storyteller-container {\n  width: 100%;\n  height: 100%;\n  overflow: auto;\n  box-sizing: border-box;\n  padding-bottom: 50px;\n  padding-top: 50px;\n  padding-left: 50px;\n  padding-right: 50px;\n  text-align: center;\n}\n\n.show-about-bar .timeline_storyteller-container {\n    height: calc(100% - 25px);\n}\n\n.playback_mode .timeline_storyteller-container {\n  padding-left: 0;\n  padding-right: 0;\n}\n\nhtml, body {\n  width: 100%;\n  height: 100%;\n}\n\n.timeline_storyteller {\n  width: 100%;\n  height: 100%;\n  overflow: hidden;\n  position: relative;\n}\n\n.loading_data_indicator {\n  font-weight: bold;\n  margin-bottom: 10px;\n}\n\n\n/* Add Image Popup */\n.add_image_popup h4 {\n  margin: 3px;\n}\n.add_image_popup h5 {\n  margin: 3px;\n}\n\n.resize_width, .resize_height {\n  width: 55px;\n}\n\n.resize_options {\n  margin-bottom: 5px;\n}\n\n.add_image_selected_file {\n  font-size: 14px;\n  cursor: pointer;\n}\n\n.add_image_file_chooser {\n  margin-bottom: 5px;\n}\n\n.selected_file_remove_btn {\n  width: 18px;\n  height: 18px;\n  float: right;\n}\n\n.selected_files_container {\n  vertical-align: middle;\n  margin: 5px;\n}\n\n.image_div_container {\n   position: relative;\n}\n\n.image_div_container .add_image_link {\n  width: 100%;\n  box-sizing: border-box;\n}\n.image_local_add_drop_zone {\n  border: 2px dashed #bbb;\n  -moz-border-radius: 5px;\n  -webkit-border-radius: 5px;\n  border-radius: 5px;\n  padding: 10px;\n  color: #bbb;\n  width: 100%;\n  box-sizing: border-box;\n}\n\n.image_local_add_drop_zone.dragging {\n  border-color: #333;\n  color: #333;\n}\n\n.add_image_btn {\n  float: right;\n}\n\n.add_image_popup {\n  font-size: 14px;\n}\n\n.add_image_popup input[type=\"checkbox\"] {\n  vertical-align: middle;\n}\n\n.timeline_storyteller-error {\n  position: absolute;\n  top: 150px;\n  width: 100%;\n  margin: 0 auto;\n}\n\n/* Narrow windows: smaller option icons without captions, then tighter side margins. */\n@media (max-width: 900px) {\n  #option_div .option_rb img {\n    width: 30px;\n    height: 30px;\n  }\n\n  #option_div .option_rb_label {\n    display: none;\n  }\n}\n\n@media (max-width: 700px) {\n  #option_div,\n  #navigation_div {\n    left: 10px;\n  }\n\n  #option_div {\n    justify-content: flex-start;\n  }\n}\n\n/* Labels in other languages can be wider than the English ones: keep them on one line. */\n#menu_div .menu_label {\n  display: block;\n  margin-left: -5px;\n  margin-right: -5px;\n  text-align: center;\n  white-space: nowrap;\n}\n\n.filter_div_header {\n  white-space: nowrap;\n}\n\n/* ---------------------------------------------------------------------------\n   Visual refresh: flat panels, one neutral accent, softer borders and shadows.\n   These rules only restyle colour, border, radius, shadow and type; the sizes\n   and positions defined above stay as they are.\n   --------------------------------------------------------------------------- */\n\n:root {\n  --ts-accent: #1f2937;\n  --ts-accent-soft: #eef0f3;\n  --ts-surface: #ffffff;\n  --ts-surface-muted: #f6f7f9;\n  --ts-border: #e2e5ea;\n  --ts-border-strong: #c7ccd4;\n  --ts-text: #1f2937;\n  --ts-text-muted: #6b7280;\n  --ts-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 16px rgba(16, 24, 40, 0.08);\n  --ts-radius: 10px;\n  --ts-radius-small: 6px;\n}\n\n.timeline_storyteller {\n  color: var(--ts-text);\n}\n\nbody, input, textarea, select, text {\n  font-family: \"Inter\", system-ui, -apple-system, \"Segoe UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic UI\", Meiryo, sans-serif;\n}\n\n/* Panels */\n.control_div,\n.frame_hover {\n  background: var(--ts-surface);\n  border: 1px solid var(--ts-border);\n  border-radius: var(--ts-radius);\n  box-shadow: var(--ts-shadow);\n  -webkit-box-shadow: var(--ts-shadow);\n}\n\n.ui_label {\n  color: var(--ts-text-muted);\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.04em;\n}\n\n.menu_label {\n  color: var(--ts-text-muted);\n}\n\n.menu_hr {\n  border-style: solid;\n  border-color: var(--ts-border) transparent transparent;\n}\n\n.option_picker {\n  border-right-color: var(--ts-border);\n}\n\n.option_rb_label {\n  color: var(--ts-text-muted);\n}\n\n/* Icon buttons */\n.img_btn_enabled,\n.demo_dataset_label {\n  background: var(--ts-surface);\n  border-color: var(--ts-border);\n  border-radius: var(--ts-radius-small);\n  box-shadow: none;\n  -webkit-box-shadow: none;\n  filter: none;\n  transition: background-color 0.15s ease, border-color 0.15s ease;\n}\n\n.img_btn_enabled:hover,\n.demo_dataset_label:hover,\n.import-button:hover img {\n  background: var(--ts-accent-soft);\n  border-color: var(--ts-border-strong);\n  filter: none;\n}\n\n.img_btn_disabled {\n  border-color: var(--ts-border);\n  border-radius: var(--ts-radius-small);\n  box-shadow: none;\n  -webkit-box-shadow: none;\n}\n\n/* View options: the selected one gets a full accent outline on a soft tint */\n.option_rb > input:enabled + img {\n  border: 2px solid transparent;\n  border-radius: var(--ts-radius-small);\n  background: var(--ts-surface);\n}\n\n.option_rb > .img_btn_enabled,\n.option_rb > .img_btn_enabled:hover {\n  background-image: none;\n}\n\n.option_rb > input:enabled:hover + img {\n  border: 2px solid var(--ts-border-strong);\n  background: var(--ts-surface-muted);\n}\n\n.option_rb > input:enabled:checked + img,\n.option_rb > input:enabled:checked:hover + img,\n.option_rb > input + img[data-selected],\n.option_rb > input:enabled:hover + img[data-selected] {\n  border: 2px solid var(--ts-accent);\n  background: var(--ts-accent-soft);\n}\n\n.playback_mode .option_rb > input + img[data-selected],\n.option_rb > input + img.img_btn_disabled[data-selected] {\n  border-color: transparent;\n  background: transparent;\n}\n\n/* Side menu and filter toggles */\n.menu_rb > input:enabled + img {\n  border: 2px solid transparent;\n  border-radius: var(--ts-radius-small);\n}\n\n.menu_rb > input:enabled:hover + img {\n  border: 2px solid var(--ts-border-strong);\n}\n\n.menu_rb > input:enabled:checked + img,\n.menu_rb > input:enabled:checked:hover + img {\n  border: 2px solid var(--ts-accent);\n  background: var(--ts-accent-soft);\n}\n\n.nav_cb > input:enabled:checked + img {\n  border: 1px solid var(--ts-accent);\n  background: var(--ts-accent-soft);\n}\n\n.import_label > select:hover + img:hover {\n  border-bottom-color: var(--ts-border-strong);\n}\n\n/* Hint bubble */\n#rb_hint {\n  background-color: var(--ts-accent);\n  border-color: var(--ts-accent);\n  border-radius: var(--ts-radius-small);\n  box-shadow: var(--ts-shadow);\n  -webkit-box-shadow: var(--ts-shadow);\n  font-style: normal;\n  line-height: 1.5;\n  padding: 6px 8px;\n}\n\n.rb_hint_left:before,\n.rb_hint_right:before {\n  border-color: transparent var(--ts-accent);\n}\n\n/* Form controls */\n.filter_select,\n#stepper_container,\n#add_caption_text_input,\n.text_input {\n  border: 1px solid var(--ts-border);\n  border-radius: var(--ts-radius-small);\n  background: var(--ts-surface);\n  color: var(--ts-text);\n}\n\n.filter_select {\n  font-size: 11px;\n  padding: 2px;\n}\n\n.filter_select:focus,\n#add_caption_text_input:focus,\n.text_input:focus {\n  outline: 2px solid var(--ts-accent-soft);\n  border-color: var(--ts-border-strong);\n}\n\nselect > option:hover {\n  background-color: var(--ts-accent-soft);\n  color: var(--ts-text);\n}\n\n#stepper_svg_placeholder {\n  fill: #9ca3af;\n}\n\n.scene_delete rect {\n  stroke: #c7ccd4;\n}\n\n.colorpicker_wrapper {\n  border-color: var(--ts-border-strong);\n  border-radius: 3px;\n  box-shadow: none;\n  -webkit-box-shadow: none;\n  overflow: hidden;\n}\n\n.colorpicker:hover,\n.colorpicker_wrapper:hover {\n  border: 1px solid var(--ts-accent);\n}\n\n/* Primary action */\n.draw_timeline,\n.draw_timeline:hover {\n  background: var(--ts-accent);\n  background-image: none;\n  border: 1px solid var(--ts-accent);\n  border-radius: var(--ts-radius-small);\n  transition: opacity 0.15s ease;\n}\n\n.draw_timeline:hover {\n  opacity: 0.88;\n}\n\n/* Import panel dividers */\n#data_picker,\n#timeline_metadata {\n  border-top-color: var(--ts-border);\n}\n\n.data_story_picker {\n  border-right-color: var(--ts-border);\n}\n\n/* Footer */\n#footer {\n  background: var(--ts-surface);\n  border: 0;\n  border-top: 1px solid var(--ts-border);\n  box-sizing: border-box;\n}\n\n.footer_text,\n.footer_text_left,\na {\n  color: var(--ts-text-muted);\n}\n\n/* Chart chrome: literal colours, because exported SVG and PNG files carry these rules without the variables */\n.legend_rect {\n  stroke: #c7ccd4;\n  rx: 6px;\n}\n\n.legend:hover > .legend_rect {\n  stroke: #1f2937;\n}\n\n.legend_title {\n  fill: #1f2937;\n  font-stretch: normal;\n}\n\n.legend_element_g text {\n  fill: #4b5563;\n}\n", ""]);
+exports.push([module.i, "@charset \"UTF-8\";\n\nbody, input, textarea, select, text {\n  font-family: \"Segoe UI Web Regular\",\"wf_segoe-ui_normal\",\"Segoe UI\",\"Segoe UI Symbol\",\"Myriad\",\"Calibri\",\"UnDotum\",\"Optima\",\"Tahoma\",\"Century Gothic\",\"Helvetica Neue\",\"BBAlpha Sans\",\"S60 Sans\",\"Arial\",sans-serif;\n  margin: 0px;\n}\n\na {\n  text-decoration: none;\n  color: #626262;\n}\n\na:hover {\n  text-decoration: underline;\n}\n\n.img_btn_enabled {\n  filter: grayscale(0%);\n  cursor: pointer;\n  opacity: 1;\n  transition: all 0.3s ease;\n  border: 1px solid #CCCCCC;\n  margin: 2px;\n  border-radius: 5px;\n  -webkit-box-shadow: #FEFFFF 0px 1px 1px;\n  -moz-box-shadow: #FEFFFF 0px 1px 1px ;\n  box-shadow: #FEFFFF 0px 1px 1px ;\n  -webkit-border-radius: 5px;\n  -moz-border-radius: 5px;\n  display:inline-block;\n  background-color: #f4f5f5;\n  background-image: -webkit-gradient(linear, left top, left bottom, from(#f4f5f5), to(#dfdddd));\n  background-image: -webkit-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: -moz-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: -ms-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: -o-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: linear-gradient(to bottom, #f4f5f5, #dfdddd);\n  filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#f4f5f5, endColorstr=#dfdddd);\n  user-select: none;\n}\n\n.img_btn_enabled:hover {\n  border: 1px solid #ff0000;\n  background-color: #d9dddd;\n  background-image: -webkit-gradient(linear, left top, left bottom, from(#d9dddd), to(#c6c3c3));\n  background-image: -webkit-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -moz-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -ms-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -o-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: linear-gradient(to bottom, #d9dddd, #c6c3c3);\n  filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#d9dddd, endColorstr=#c6c3c3);\n}\n\n.import-button-container {\n  position:absolute;\n  left:0;\n  top:0;\n  width:100%;\n  height:100%;\n  margin:2px;\n}\n\n.import-button {\n  margin-top:20px;\n  margin-bottom:10px;\n  margin-right:6px;\n  position:relative;\n}\n\n.import-button:hover {\n  cursor: pointer;\n}\n\n.import-button:hover img {\n  border: 1px solid #f00;\n  background-color: #d9dddd;\n  background-image: -webkit-gradient(linear, left top, left bottom, from(#d9dddd), to(#c6c3c3));\n  background-image: -webkit-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -moz-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -ms-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -o-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: linear-gradient(to bottom, #d9dddd, #c6c3c3);\n  filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#d9dddd, endColorstr=#c6c3c3);\n}\n\n.img_btn_disabled {\n  filter: grayscale(100%);\n  cursor: default;\n  border: 1px solid #cccccc;\n  border-radius: 5px;\n  -webkit-box-shadow: #FEFFFF 0px 1px 1px ;\n  -moz-box-shadow: #FEFFFF 0px 1px 1px ;\n  box-shadow: #FEFFFF 0px 1px 1px ;\n  -webkit-border-radius: 5px;\n  -moz-border-radius: 5px5px;\n  margin: 2px;\n  user-select: none;\n}\n\n.filter_header_icon {\n  cursor: default;\n  border: 1px solid transparent;\n  user-select: none;\n  border-radius: 5px;\n  -webkit-box-shadow: #FEFFFF 0px 1px 1px ;\n  -moz-box-shadow: #FEFFFF 0px 1px 1px ;\n  box-shadow: #FEFFFF 0px 1px 1px ;\n  -webkit-border-radius: 5px;\n  -moz-border-radius: 5px5px;\n  margin: 2px;\n}\n\n.intro_btn {\n  width: 36px;\n  height: 36px;\n  float: left;\n}\n\n.text_input {\n  margin: 0px ;\n  line-height: 18px;\n  font-size: 14px;\n  padding: 9px;\n  border: 0;\n}\n\n/* This css rule is TOO broad, it makes it difficult to add new elements */\ninput {\n  display: block;\n  float: left;\n}\n\n/* Undo global input changes */\n.offline_image_cb,\n.add_image_popup input {\n  display: inline;\n  float: none;\n}\n\nlabel.option_rb > input,\nlabel.menu_rb > input,\nlabel.nav_cb > input  { /* HIDE RADIO */\n  visibility: hidden; /* Makes input not-clickable */\n  position: absolute; /* Remove input from document flow */\n  height: 0px;\n  width: 0px;\n}\n\ntext {\n  color: #666;\n  -webkit-user-select: none;\n  -moz-user-select: none;\n  user-select: none;\n  -ms-user-select: none;\n  cursor: default;\n}\n\n#footer {\n  bottom: 0px;\n  left: 0px;\n  position: absolute;\n  z-index: 1;\n  background: #F2F2F2;\n  border: 1px solid #999;\n  text-align: right;\n  vertical-align: middle;\n  width: 100%;\n  height: 25px;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n  user-select:none;\n}\n\n#footer_left {\n  bottom: 0px;\n  left: 0px;\n  z-index: 1;\n  text-align: left;\n  vertical-align: middle;\n  margin-right: 0px;\n  height: 25px;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n  float: left;\n}\n\n#footer_right {\n  bottom: 0px;\n  right: 0px;\n  z-index: 1;\n  text-align: right;\n  vertical-align: middle;\n  margin-left: 0px;\n  height: 25px;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n  float: right;\n}\n\n.control_div {\n  background: #F2F2F2;\n  border: 1px solid #999;\n  z-index: 1;\n  box-shadow: 2px 2px 2px #888888;\n  border-radius: 10px;\n  text-align: center;\n  vertical-align: middle;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n}\n\n.ui_label {\n  margin-left: auto;\n  margin-right: auto;\n  position: absolute;\n  text-align: center;\n  vertical-align: top;\n  font-size: 12px;\n}\n\n#menu_div {\n  left: -50px;\n  top: 50%;\n  width: 34px;\n  margin-top: -166px;\n  position: absolute;\n  padding: 5px;\n}\n\n.menu_label {\n  font-weight: normal;\n  font-size: 10px;\n}\n\n.menu_hr {\n  margin-bottom: 0px;\n  margin-top: 5px\n}\n\n.menu_rb {\n  float: left;\n}\n\n.menu_rb > input:disabled + img{ /* IMAGE STYLES */\n  cursor:default;\n  opacity: 0.3;\n}\n\n.menu_rb > input:enabled + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border: 2px solid #ccc;\n  cursor:pointer;\n  opacity: 1;\n}\n\n.menu_rb > input:enabled:hover + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border-bottom: 2px solid #666;\n  border-right: 2px solid #666;\n}\n\n.menu_rb > input:enabled:checked + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border-bottom: 2px solid #f00;\n  border-right: 2px solid #f00;\n}\n.menu_rb > input:enabled:checked:hover + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border-bottom: 2px solid #f00;\n  border-right: 2px solid #f00;\n}\n\n#menu_div input {\n  margin-top: 5px;\n  margin-bottom: 5px;\n}\n\n\n#export_formats .img_btn_disabled, #control_panel .img_btn_disabled{\n  opacity: 0.3;\n}\n\n#filter_div {\n  left: 56px;\n  top: 50%;\n  margin-top: -166px;\n  padding: 5px;\n  position: absolute;\n  min-width: 280px;\n}\n\n.filter_div_section {\n  position: relative;\n  clear: both;\n}\n\n.filter_div_header {\n  float: left;\n  width: 44px;\n  margin: 5px;\n  top: 50%;\n  transform: translate(0%,50%);\n}\n\n.filter_div_header text {\n  margin-left: -5px;\n}\n\n\n.filter_label {\n  display: block;\n}\n\n.filter_select {\n  margin-top: 5px;\n  width: 225px;\n  font-size: 10px;\n  border: solid #999 1px;\n  cursor:pointer;\n}\n\n.filter_select option:focus {\n  background-color: #000;\n}\n\nselect > option:focus:active {\n  background-color: #000;\n}\n\nselect > option {\n  background-color: #fff;\n  color: black;\n}\n\nselect > option:hover {\n  background-color: #999;\n  color: white;\n}\n\n/* The view options (top) and the scene bar (bottom) share one width: they leave room for the\n   side controls, grow with the window, and stop at a common maximum. */\n#option_div,\n#navigation_div {\n  left: 70px;\n  right: 70px;\n  width: auto;\n  max-width: 980px;\n  margin-left: auto;\n  margin-right: auto;\n  box-sizing: border-box;\n}\n\n#option_div {\n  top: 10px;\n  display: flex;\n  flex-wrap: nowrap;\n  justify-content: center;\n  overflow-x: auto;\n  overflow-y: hidden;\n  position: absolute;\n  padding-bottom: 5px;\n  padding-left: 0px;\n  padding-right: 0px;\n  padding-top: 5px;\n  user-select:none;\n}\n\n.option_rb {\n  margin-top: 20px;\n  vertical-align: top;\n  display: inline-block;\n  text-align: center;\n}\n\n.option_rb > input + img{ /* IMAGE STYLES */\n  cursor:pointer;\n  border: 2px solid transparent;\n}\n\n.option_rb > input:enabled:checked + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border-bottom: 2px solid #f00;\n  border-right: 2px solid #f00;\n}\n.option_rb > input:enabled:checked:hover + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border-bottom: 2px solid #f00;\n  border-right: 2px solid #f00;\n}\n.option_rb > input:enabled:hover + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border-bottom: 2px solid #666;\n  border-right: 2px solid #666;\n}\n\n.option_rb > input:enabled + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  border: 2px solid #eee;\n  background-color: #fff;\n}\n\n.option_rb > .img_btn_enabled {\n  background-color: #fff;\n  background-image: -webkit-gradient(linear, left top, left bottom, from(#fff), to(#fff));\n  background-image: -webkit-linear-gradient(top, #fff, #fff);\n  background-image: -moz-linear-gradient(top, #fff, #fff);\n  background-image: -ms-linear-gradient(top, #fff, #fff);\n  background-image: -o-linear-gradient(top, #fff, #fff);\n  background-image: linear-gradient(to bottom, #fff, #fff);\n  filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#fff, endColorstr=#fff);\n}\n\n.option_rb > .img_btn_enabled:hover {\n  background-color: #fff;\n  background-image: -webkit-gradient(linear, left top, left bottom, from(#eee), to(#ddd));\n  background-image: -webkit-linear-gradient(top, #fff, #eee);\n  background-image: -moz-linear-gradient(top, #fff, #eee);\n  background-image: -ms-linear-gradient(top, #fff, #eee);\n  background-image: -o-linear-gradient(top, #fff, #eee);\n  background-image: linear-gradient(to bottom, #fff, #eee);\n  filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#fff, endColorstr=#eee);\n}\n\n.option_rb > input:disabled + img{ /* (RADIO CHECKED) IMAGE STYLES */\n  filter: grayscale(100%);\n}\n\n.option_rb_label {\n  font-weight: normal;\n  font-size: 9px;\n  display: block;\n  color: #777;\n  user-select:none;\n}\n\n#rb_hint {\n  position: absolute;\n  border: 1px solid #444;\n  -webkit-border-radius: 10px;\n  -moz-border-radius: 10px;\n  border-radius: 10px;\n  max-width: 220px;\n  z-index: 1;\n  font-size: 12px;\n  padding: 5px;\n  font-style: italic;\n  background-color: #444;\n  color: #fff;\n  -webkit-box-shadow: 2px 2px 4px #888;\n  -moz-box-shadow: 2px 2px 4px #888;\n  box-shadow: 2px 2px 4px #888;\n}\n\n.rb_hint_left:before {\n  content: ' ';\n  position: absolute;\n  width: 0;\n  height: 0;\n  left: -15px;\n  top: 10px;\n  border-width: 10px 15px 10px 0;\n  border-style: solid;\n  border-color: transparent #444;\n}\n\n.rb_hint_right:before {\n  content: ' ';\n  position: absolute;\n  width: 0;\n  height: 0;\n  right: -15px;\n  top: 10px;\n  border-width: 10px 0px 10px 15px;\n  border-style: solid;\n  border-color: transparent #444;\n}\n\n.rb_hint_rep_highlight {\n  font-weight: bolder;\n  color: #2DAAE1;\n}\n\n.rb_hint_scale_highlight {\n  font-weight: bolder;\n  color: #E94E1B;\n}\n\n.rb_hint_layout_highlight {\n  font-weight: bolder;\n  color: #94C11F;\n}\n\n#hint_div {\n  right: 15px;\n  top: 20px;\n  height: 34px;\n  position: absolute;\n  padding: 5px;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n}\n\n.introjs-hints a {\n    margin-left: -15px;\n    margin-top: -30px;\n}\n\n.introjs-hint-dot {\n  border: 10px solid rgba(255,165,0,0.7);\n}\n\n#export_div {\n  text-align: center;\n  position: absolute;\n  padding: 5px 5px 5px 5px;\n  vertical-align: middle;\n  top: -70px;\n  left: 10px;\n  right: 10px;\n  width: auto;\n  max-width: 650px;\n  margin-left: auto;\n  margin-right: auto;\n  user-select:none;\n}\n\n#export_formats {\n  text-align: center;\n  display: inline-flex;\n}\n\n#import_div {\n  text-align: center;\n  position: absolute;\n  top: -70px;\n  left: 10px;\n  right: 10px;\n  width: auto;\n  max-width: 650px;\n  margin-left: auto;\n  margin-right: auto;\n  user-select:none;\n}\n\n#boilerplate {\n  justify-content: center;\n  height: 25px;\n}\n\n#disclaimer {\n  justify-content: center;\n  border-top: 1px solid #999;\n  border-bottom: 1px solid #999;\n  padding: 5px;\n  clear: both;\n}\n\n.boilerplate_title {\n  text-align: center;\n  font-weight: 600;\n  font-stretch: ultra-expanded;\n  font-size: 16px;\n  color: #000;\n  bottom: 0px;\n  margin-left: -17px\n}\n\n.disclaimer_title {\n  text-align: center;\n  font-size: 12px;\n  color: #333;\n  margin-left: -17px\n}\n\n.metadata_title {\n  font-weight: bold;\n  font-size: 12px;\n  color: #333;\n  vertical-align: sub;\n}\n\n.boilerplate_text {\n  text-align: center;\n  font-size: 12px;\n  font-weight: bold;\n  color: #777;\n  bottom: 0px;\n  text-decoration: none;\n}\n\n.disclaimer_text {\n  font-weight: normal;\n  font-size: 10px;\n  text-align: center;\n  color: #333;\n}\n\n.metadata_content {\n  font-weight: normal;\n  font-size: 12px;\n  text-align: left;\n  color: #333;\n  margin-right: 10px;\n}\n\n.category_element {\n  width: auto;\n}\n\ninput[type=\"color\"]::-webkit-color-swatch-wrapper {\n\tpadding: 0;\n}\ninput[type=\"color\"]::-webkit-color-swatch {\n\tborder: none;\n}\n\ninput[type=\"color\"]::-moz-color-swatch-wrapper {\n\tpadding: 0;\n}\ninput[type=\"color\"]::-moz-color-swatch {\n\tborder: none;\n}\n\n.colorpicker_wrapper {\n  float: left;\n  width: 12px;\n  height: 12px;\n  margin-right: 5px;\n  margin-top: 2px;\n  cursor: pointer;\n  border: 1px solid #999;\n  padding: 0;\n  box-shadow: #999 0px 1px 1px;\n  -webkit-box-shadow: #999 0px 1px 1px;\n  -moz-box-shadow: #999 0px 1px 1px ;\n}\n\n.colorpicker {\n  /*width: 10px;\n  height: 10px;*/\n  width: 100%;\n  height: 100%;\n  cursor: pointer;\n  /*margin-right: 5px;\n  margin-top: 2px;*/\n  padding: 0;\n  /*opacity: 0;*/\n}\n\n.colorpicker:hover {\n  border: 1px solid #f00;\n}\n\n.colorpicker_wrapper:hover {\n  border: 1px solid #f00;\n}\n\n.footer_text_left {\n  text-align: left;\n  font-size: .8em;\n  margin-left: 24px;\n  color: #626262;\n  bottom: 0px;\n  text-decoration: none;\n}\n\n.footer_text {\n  text-align: right;\n  font-size: .8em;\n  margin-right: 24px;\n  color: #626262;\n  bottom: 0px;\n  text-decoration: none;\n}\n\n#data_picker {\n  width: 100%;\n  box-sizing: border-box;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n  border-top: 1px solid #999;\n  padding-left: 0px;\n  padding-right: 0px;\n  padding-top: 0px;\n  padding-bottom: 0px;\n  margin-top: 0px;\n  margin-right: 0px;\n  margin-left: 0px;\n  margin-bottom: 0px;\n  display: flex;\n}\n\n.data_story_picker {\n  /*float: left;*/\n  flex: 1;\n  display: flex;\n  justify-content: center;\n  margin-top: 0px;\n  margin-right: 0px;\n  margin-left: 0px;\n  margin-bottom: 0px;\n  width: 320px;\n  border-right: 1px solid #999;\n}\n\n#timeline_metadata {\n  width: 100%;\n  box-sizing: border-box;\n  transition: all 0.5s ease;\n  border-top: 1px solid #999;\n  -webkit-transition: all 0.5s ease;\n  padding-left: 0px;\n  padding-right: 0px;\n  padding-top: 0px;\n  padding-bottom: 0px;\n  float: left;\n  font-size: 12px;\n}\n\n#timeline_metadata_contents{\n  width: 630px;\n  float: left;\n  padding-left: 10px;\n  padding-right: 10px;\n  padding-bottom: 0px;\n}\n\n.timeline_metadata_contents_div{\n  width: 630px;\n  clear: both;\n}\n\n.draw_timeline {\n  margin-left: 5px;\n  margin-left: 5px;\n  margin-bottom: 5px;\n  margin-top: 0px;\n  width: 320px;\n  padding-top: 15px;\n  padding-bottom: 15px;\n  height: 25px;\n  bottom: 0px;\n  right: 0px;\n  border-radius: 10px;\n  background-color: #ff7f0e;\n  border-color: #da6600;\n  background: #ff7f0e;\n  background-image: -webkit-linear-gradient(top, #ff7f0e, #da6600);\n  background-image: -moz-linear-gradient(top, #ff7f0e, #da6600);\n  background-image: -ms-linear-gradient(top, #ff7f0e, #da6600);\n  background-image: -o-linear-gradient(top, #ff7f0e, #da6600);\n  background-image: linear-gradient(to bottom, #ff7f0e, #da6600);\n}\n\n.draw_timeline:hover {\n  background-color: #da6600;\n  border-color: #ff7f0e;\n  background: #da6600;\n  background-image: -webkit-linear-gradient(top, #da6600, #ff7f0e);\n  background-image: -moz-linear-gradient(top, #da6600, #ff7f0e);\n  background-image: -ms-linear-gradient(top, #da6600, #ff7f0e);\n  background-image: -o-linear-gradient(top, #da6600, #ff7f0e);\n  background-image: linear-gradient(to bottom, #da6600, #ff7f0e);\n}\n\n.inputfile {\n  width: 0px;\n  height: 0px;\n  opacity: 0;\n  overflow: hidden;\n  position: absolute;\n  z-index: -1;\n  margin: auto;\n}\n\n#demo_dataset_picker {\n  width: 40px;\n  height: 40px;\n  opacity: 0;\n  border: 0px solid transparent;\n  cursor: pointer;\n  position: absolute;\n  z-index: 1;\n  font-size: 10px;\n  background: transparent;\n}\n\n.import_label > select + img {\n  border:1px solid #cccccc;\n}\n\n.import_label > select:hover + img:hover{ /* (RADIO CHECKED) IMAGE STYLES */\n  border-bottom: 1px solid #f00;\n}\n.import_label {\n  margin-top: 10px;\n}\n\n.demo_dataset_label {\n  border: 1px solid #cccccc;\n  width: 40px;\n  height: 40px;\n  margin-right: 2px;\n  margin-top: 20px;\n  border-radius: 5px;\n  background-color: #f4f5f5;\n  background-image: -webkit-gradient(linear, left top, left bottom, from(#f4f5f5), to(#dfdddd));\n  background-image: -webkit-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: -moz-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: -ms-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: -o-linear-gradient(top, #f4f5f5, #dfdddd);\n  background-image: linear-gradient(to bottom, #f4f5f5, #dfdddd);\n  filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#f4f5f5, endColorstr=#dfdddd);\n}\n\n.demo_dataset_label:hover {\n  border: 1px solid #ff0000;\n  background-color: #d9dddd;\n  background-image: -webkit-gradient(linear, left top, left bottom, from(#d9dddd), to(#c6c3c3));\n  background-image: -webkit-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -moz-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -ms-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: -o-linear-gradient(top, #d9dddd, #c6c3c3);\n  background-image: linear-gradient(to bottom, #d9dddd, #c6c3c3);\n  filter:progid:DXImageTransform.Microsoft.gradient(GradientType=0,startColorstr=#d9dddd, endColorstr=#c6c3c3);\n}\n\n.annotation_div {\n  position: absolute;\n  text-align: center;\n  position: absolute;\n  padding: 5px 5px 5px 5px;\n  vertical-align: middle;\n  left: 56px;\n  top: 50%;\n}\n\n.annotation_circle {\n  fill: #fff;\n  stroke: #f00;\n  stroke-width: 1px;\n}\n\n.annotation_line {\n  fill: none;\n  stroke: #f00;\n  stroke-width: 1px;\n}\n\n.event_annotation_line {\n  stroke: dashed .5px #aaa;\n}\n\n.annotation_frame {\n  fill:#fff;\n  stroke-width: 1px;\n  stroke:transparent;\n}\n\n.annotation_control {\n  border: 1px solid #ccc;\n  stroke-width: 1px;\n  stroke: #ccc;\n  cursor: pointer;\n  fill: transparent;\n}\n\n#caption_div {\n  margin-top: -95px;\n}\n\n.caption_frame, .image_frame {\n  fill:#fff;\n  stroke-width: 1px;\n  stroke:transparent;\n}\n\n.caption_drag_area, .annotation_drag_area, .image_drag_area {\n  fill: transparent;\n  fill-opacity: 0;\n  stroke-width: 1px;\n  stroke: transparent;\n  cursor: move;\n  box-shadow: 2px 2px 2px #888888;\n  -webkit-box-shadow: 2px 2px 2px #888888;\n  -moz-box-shadow: 2px 2px 2px #888888;\n}\n\n.caption_label {\n  font-size: 18px;\n  position: absolute;\n  display: inline-block;\n  top: 0;\n  left: 0;\n  font-weight: normal;\n}\n\n#add_caption_text_input {\n  resize: vertical;\n  display: block;\n  float: left;\n  padding: 10px;\n}\n\n.add_image_popup {\n  margin-top: -55px;\n}\n\n.onhover {\n  opacity: 0.33;\n}\n\n.onhover:hover {\n  opacity: 1;\n}\n\n#playback_bar {\n  display: flex;\n  align-items: center;\n  width: 100%;\n}\n\n#navigation_div {\n  bottom: -100px;\n  position: absolute;\n  padding-bottom: 5px;\n  padding-left: 0px;\n  padding-right: 0px;\n  padding-top: 5px;\n}\n\n.playback_mode #navigation_div {\n  width: auto;\n  left: 10px;\n  right: auto;\n  margin-left: 0;\n  margin-right: 0;\n  -webkit-transition: all 0.5s;\n  transition: all 0.5s;\n}\n\n.nav_cb > input:enabled:checked + img {\n  border: 1px solid #f00;\n}\n\n\n#playback_bar .nav_bttn {\n  display: flex;\n  flex: 0 1 26px;\n}\n\n.nav_bttn .nav_cb {\n  display: inline-flex;\n}\n\n#stepper_container {\n  height: 50px;\n  padding: 0px;\n  margin-right: 5px;\n  background-color: white;\n  border: 1px solid #999;\n  padding: 5px;\n  border-radius: 5px;\n  vertical-align: middle;\n  overflow-y: hidden;\n  overflow-x: overlay;\n  flex: 1;\n}\n\n.playback_mode #stepper_container {\n  display: none;\n}\n\n#stepper_svg {\n  height: 50px;\n  padding: 0px;\n  float: left;\n}\n\n#stepper_svg_placeholder {\n  fill: #ccc;\n  font-size: 0.8em;\n}\n\n.scene_delete rect {\n  fill: transparent;\n  stroke: #ccc;\n  stroke-width: '1px';\n}\n\n.frame_hover {\n  height: 300px;\n  width: 300px;\n  background: #fff;\n  border: 1px solid #999;\n  z-index: 1;\n  box-shadow: 2px 2px 2px #888888;\n  -webkit-box-shadow: 2px 2px 2px #888888;\n  -moz-box-shadow: 2px 2px 2px #888888;\n  border-radius: 10px;\n  text-align: center;\n  position: absolute;\n  vertical-align: middle;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n}\n\n.option_picker {\n  flex: 0 0 auto;\n  display: flex;\n  justify-content: center;\n  border-right: 1px solid #999;\n  padding-bottom: 0px;\n  padding-top: 0px;\n  padding-left: 5px;\n  padding-right: 5px;\n  margin: 0px;\n}\n\n.option_picker:last-child {\n  border-right: none;\n}\n\n#main_svg {\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n}\n\n.legend {\n  margin: 0px 0px 0px 0px;\n  fill: none;\n  position: absolute;\n  top: 0px;\n  left: 0px;\n  z-index: 1;\n}\n\n.legend_rect {\n  fill: #fff;\n  stroke: #aaa;\n  stroke-width: 1px;\n}\n\n.legend_title {\n  fill: #666;\n  font-size: 12px;\n  font-weight: bolder;\n  font-stretch: expanded;\n}\n\n.legend:hover > .legend_rect:hover, .legend_title:hover {\n  cursor:move;\n}\n\n.legend:hover > .legend_rect {\n  stroke: #f00;\n}\n\n.legend_element_g text {\n  fill: #666;\n  font-size: 12px;\n  cursor:pointer;\n}\n\n.legend_element rect {\n  stroke: #fff;\n  stroke-width: 0.25px;\n  cursor:pointer;\n}\n\n.time_elapsed {\n  fill:#aaa;\n  stroke: #aaa;\n  stroke-width: 0.5px;\n}\n\n.timeline_frame {\n  fill:transparent;\n  opacity: 0.1;\n  stroke: none;\n}\n\n.timeline_frame:hover {\n  stroke: #999;\n  stroke-width: 0.5px;\n}\n\n.timeline_facet_frame {\n  fill:none;\n  stroke: #999;\n  stroke-width: 0.5px;\n}\n\n.timeline_segment_frame {\n  fill:none;\n  stroke: #999;\n  stroke-width: 0.5px;\n}\n\n.form-group {\n  margin-bottom: 0px;\n  display:inline-block;\n}\n\n.radio-inline {\n  padding-left: 0px;\n  margin-left: 0px;\n}\n\n.radio-inline label {\n  padding-left: 0px;\n}\n\n.radio-inline input[type=radio] {\n  margin-left: 0px;\n}\n\n.unit_circle {\n  fill: #fff;\n  stroke: #000;\n  stroke-width: 1px;\n}\n\n.x_axis path, .interim_duration_axis path, .timeline_axis path {\n  fill: none;\n  stroke: #999;\n  stroke-width: 1px;\n  z-index: -1;\n}\n\n.radial_axis_tick path {\n  fill: none;\n  stroke: #999;\n  stroke-width: 1px;\n  stroke-dasharray: 2;\n  z-index: -1;\n}\n\n@keyframes dash {\n  to {\n    stroke-dashoffset: 0;\n  }\n}\n\n@keyframes undash {\n  from {\n    stroke-dashoffset: 0;\n  }\n  to {\n    stroke-dashoffset: -110%;\n  }\n}\n\n.x_axis line, .interim_duration_axis line, .timeline_axis line {\n  fill: none;\n  stroke: #999;\n  shape-rendering: crispEdges;\n  stroke-width: 1px;\n  stroke-dasharray: 2;\n  z-index: -1;\n}\n\n.x_axis text, .interim_duration_axis text, .timeline_axis text {\n  font-size: 12px;\n  fill: #000;\n  z-index: 1;\n}\n\n/* d3-axis sets its own font on the axis group; keep the app's font. */\n.interim_duration_axis, .timeline_axis {\n  font-family: inherit;\n}\n\n.event_rect {\n  fill: #8dd3c7;\n  stroke: #fff;\n}\n\n.event_rect:hover {\n  fill: #8dd3c7;\n  stroke: #00f;\n}\n\n.event_span, .event_span_component {\n  stroke: #fff;\n  stroke-width: 0.25px;\n  cursor:pointer;\n}\n\n.event_span_selected {\n  stroke: #000;\n  stroke-width: 1px;\n}\n\n.event_dropline {\n  stroke: #00f;\n  stroke-width: 0px;\n}\n\n.frame_resizer:hover {\n  cursor: ew-resize;\n}\n\n.start_end_label, .radial_axis_tick, .weekday_label {\n  font-size: 12px;\n}\n\n.facet_title, .segment_title {\n  font-size: 13px;\n  font-weight:bold;\n  font-stretch: extra-expanded;\n}\n\n.event_label {\n  fill: #f00;\n  font-size: 12px;\n  position: absolute;\n  display: inline-block;\n  top: 0;\n  left: 0;\n  font-weight: normal;\n}\n\n.event_date {\n  font: 10px sans-serif;\n  display: none;\n}\n\n.spiral_seq_number {\n  font: 10px sans-serif;\n  fill: #666;\n}\n\n.event_text {\n  font: 10px sans-serif;\n  display: none;\n}\n\n.year_cell, .day_cell, .rad_center, .day_cell_rect {\n  stroke: #aaa;\n  stroke-width: 0.25px;\n  fill: none;\n}\n\n.rad_track {\n  stroke: #999;\n  stroke-width: 0.5px;\n  fill: none;\n  z-index: -1;\n}\n\n.timeline_start_line {\n  stroke: #aaa;\n  stroke-width: 0.5px;\n}\n\n.year_label {\n  font-size: 10px;\n}\n\n.day_cell_label {\n  font-size: 7px;\n}\n\n.month {\n  fill: none;\n  stroke: #999;\n  stroke-width: 1px;\n}\n\n.time_elapsed {\n  stroke: #aaa;\n  stroke-width: 0.5px;\n  fill: #ccc;\n}\n\n.time_elapsed:hover {\n  stroke: #00f;\n  stroke-width: 0.5px;\n  fill: #00f;\n  fill-opacity: 0.25;\n}\n\n.point_event {\n  fill: #000;\n  fill-opacity: .1;\n  stroke: #000;\n  stroke-width: 0.5px;\n}\n\n.event_start {\n  fill: #f00;\n  fill-opacity: .1;\n  stroke: #f00;\n  stroke-width: 0.5px;\n}\n\n.event_end {\n  fill: #00f;\n  fill-opacity: .1;\n  stroke: #00f;\n  stroke-width: 0.5px;\n}\n\n.non_event {\n  display: none;\n}\n\n.span_line {\n  stroke: #00f;\n  stroke-opacity: 0.2;\n  stroke-width: 5px;\n}\n\n.span_line:hover {\n  stroke: #ff0;\n  stroke-opacity: 1;\n  stroke-width: 5px;\n}\n\n.arc {\n  fill: #aaa;\n}\n\n.line {\n  fill: none;\n  stroke: #aaa;\n  stroke-width: 1px;\n  stroke-linejoin: round;\n  stroke-linecap: round;\n  z-index:-1;\n}\n\n.image_div_error {\n  color: red;\n}\n\n.path_end_indicator {\n  fill: none;\n  stroke: #fff;\n}\n\n#timecurve{\n  fill:none;\n  stroke-width:10px;\n  stroke:#777777;\n  opacity: .2;\n  transition: all 0.5s ease;\n  -webkit-transition: all 0.5s ease;\n}\n\n/* introjs overrides */\n\n.introjs-overlay {\n  background-color: #999;\n  background: -webkit-radial-gradient(center,ellipse cover,rgba(153,153,153,0.4) 0,rgba(153,153,153,0.9) 100%)\n}\n\n.introjs-helperLayer {\n  border: 1px solid #f00;\n  background-color: transparent;\n}\n\n.timeline_storyteller-container {\n  width: 100%;\n  height: 100%;\n  overflow: auto;\n  box-sizing: border-box;\n  padding-bottom: 50px;\n  padding-top: 50px;\n  padding-left: 50px;\n  padding-right: 50px;\n  text-align: center;\n}\n\n.show-about-bar .timeline_storyteller-container {\n    height: calc(100% - 25px);\n}\n\n.playback_mode .timeline_storyteller-container {\n  padding-left: 0;\n  padding-right: 0;\n}\n\nhtml, body {\n  width: 100%;\n  height: 100%;\n}\n\n.timeline_storyteller {\n  width: 100%;\n  height: 100%;\n  overflow: hidden;\n  position: relative;\n}\n\n.loading_data_indicator {\n  font-weight: bold;\n  margin-bottom: 10px;\n}\n\n\n/* Add Image Popup */\n.add_image_popup h4 {\n  margin: 3px;\n}\n.add_image_popup h5 {\n  margin: 3px;\n}\n\n.resize_width, .resize_height {\n  width: 55px;\n}\n\n.resize_options {\n  margin-bottom: 5px;\n}\n\n.add_image_selected_file {\n  font-size: 14px;\n  cursor: pointer;\n}\n\n.add_image_file_chooser {\n  margin-bottom: 5px;\n}\n\n.selected_file_remove_btn {\n  width: 18px;\n  height: 18px;\n  float: right;\n}\n\n.selected_files_container {\n  vertical-align: middle;\n  margin: 5px;\n}\n\n.image_div_container {\n   position: relative;\n}\n\n.image_div_container .add_image_link {\n  width: 100%;\n  box-sizing: border-box;\n}\n.image_local_add_drop_zone {\n  border: 2px dashed #bbb;\n  -moz-border-radius: 5px;\n  -webkit-border-radius: 5px;\n  border-radius: 5px;\n  padding: 10px;\n  color: #bbb;\n  width: 100%;\n  box-sizing: border-box;\n}\n\n.image_local_add_drop_zone.dragging {\n  border-color: #333;\n  color: #333;\n}\n\n.add_image_btn {\n  float: right;\n}\n\n.add_image_popup {\n  font-size: 14px;\n}\n\n.add_image_popup input[type=\"checkbox\"] {\n  vertical-align: middle;\n}\n\n.timeline_storyteller-error {\n  position: absolute;\n  top: 150px;\n  width: 100%;\n  margin: 0 auto;\n}\n\n/* Narrow windows: smaller option icons without captions, then tighter side margins. */\n@media (max-width: 900px) {\n  #option_div .option_rb img {\n    width: 30px;\n    height: 30px;\n  }\n\n  #option_div .option_rb_label {\n    display: none;\n  }\n}\n\n@media (max-width: 700px) {\n  #option_div,\n  #navigation_div {\n    left: 10px;\n  }\n\n  #option_div {\n    justify-content: flex-start;\n  }\n}\n\n/* Labels in other languages can be wider than the English ones: keep them on one line. */\n#menu_div .menu_label {\n  display: block;\n  margin-left: -5px;\n  margin-right: -5px;\n  text-align: center;\n  white-space: nowrap;\n}\n\n.filter_div_header {\n  white-space: nowrap;\n}\n\n/* ---------------------------------------------------------------------------\n   Visual refresh: flat panels, one neutral accent, softer borders and shadows.\n   These rules only restyle colour, border, radius, shadow and type; the sizes\n   and positions defined above stay as they are.\n   --------------------------------------------------------------------------- */\n\n:root {\n  --ts-accent: #1f2937;\n  --ts-accent-soft: #eef0f3;\n  --ts-surface: #ffffff;\n  --ts-surface-muted: #f6f7f9;\n  --ts-border: #e2e5ea;\n  --ts-border-strong: #c7ccd4;\n  --ts-text: #1f2937;\n  --ts-text-muted: #6b7280;\n  --ts-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 16px rgba(16, 24, 40, 0.08);\n  --ts-radius: 10px;\n  --ts-radius-small: 6px;\n}\n\n.timeline_storyteller {\n  color: var(--ts-text);\n}\n\nbody, input, textarea, select, text {\n  font-family: \"Inter\", system-ui, -apple-system, \"Segoe UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic UI\", Meiryo, sans-serif;\n}\n\n/* Panels */\n.control_div,\n.frame_hover {\n  background: var(--ts-surface);\n  border: 1px solid var(--ts-border);\n  border-radius: var(--ts-radius);\n  box-shadow: var(--ts-shadow);\n  -webkit-box-shadow: var(--ts-shadow);\n}\n\n.ui_label {\n  color: var(--ts-text-muted);\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.04em;\n}\n\n.menu_label {\n  color: var(--ts-text-muted);\n}\n\n.menu_hr {\n  border-style: solid;\n  border-color: var(--ts-border) transparent transparent;\n}\n\n.option_picker {\n  border-right-color: var(--ts-border);\n}\n\n.option_rb {\n  min-width: 58px;\n}\n\n.option_rb_label {\n  color: var(--ts-text-muted);\n  font-size: 11px;\n  line-height: 1.5;\n  white-space: nowrap;\n}\n\n/* Icon buttons */\n.img_btn_enabled,\n.demo_dataset_label {\n  background: var(--ts-surface);\n  border-color: var(--ts-border);\n  border-radius: var(--ts-radius-small);\n  box-shadow: none;\n  -webkit-box-shadow: none;\n  filter: none;\n  transition: background-color 0.15s ease, border-color 0.15s ease;\n}\n\n.img_btn_enabled:hover,\n.demo_dataset_label:hover,\n.import-button:hover img {\n  background: var(--ts-accent-soft);\n  border-color: var(--ts-border-strong);\n  filter: none;\n}\n\n.img_btn_disabled {\n  border-color: var(--ts-border);\n  border-radius: var(--ts-radius-small);\n  box-shadow: none;\n  -webkit-box-shadow: none;\n}\n\n/* View options: the selected one gets a full accent outline on a soft tint */\n.option_rb > input:enabled + img {\n  border: 2px solid transparent;\n  border-radius: var(--ts-radius-small);\n  background: var(--ts-surface);\n}\n\n.option_rb > .img_btn_enabled,\n.option_rb > .img_btn_enabled:hover {\n  background-image: none;\n}\n\n.option_rb > input:enabled:hover + img {\n  border: 2px solid var(--ts-border-strong);\n  background: var(--ts-surface-muted);\n}\n\n.option_rb > input:enabled:checked + img,\n.option_rb > input:enabled:checked:hover + img,\n.option_rb > input + img[data-selected],\n.option_rb > input:enabled:hover + img[data-selected] {\n  border: 2px solid var(--ts-accent);\n  background: var(--ts-accent-soft);\n}\n\n.playback_mode .option_rb > input + img[data-selected],\n.option_rb > input + img.img_btn_disabled[data-selected] {\n  border-color: transparent;\n  background: transparent;\n}\n\n/* Side menu and filter toggles */\n.menu_rb > input:enabled + img {\n  border: 2px solid transparent;\n  border-radius: var(--ts-radius-small);\n}\n\n.menu_rb > input:enabled:hover + img {\n  border: 2px solid var(--ts-border-strong);\n}\n\n.menu_rb > input:enabled:checked + img,\n.menu_rb > input:enabled:checked:hover + img {\n  border: 2px solid var(--ts-accent);\n  background: var(--ts-accent-soft);\n}\n\n.nav_cb > input:enabled:checked + img {\n  border: 1px solid var(--ts-accent);\n  background: var(--ts-accent-soft);\n}\n\n.import_label > select:hover + img:hover {\n  border-bottom-color: var(--ts-border-strong);\n}\n\n/* Hint bubble */\n#rb_hint {\n  background-color: var(--ts-accent);\n  border-color: var(--ts-accent);\n  border-radius: var(--ts-radius-small);\n  box-shadow: var(--ts-shadow);\n  -webkit-box-shadow: var(--ts-shadow);\n  font-style: normal;\n  line-height: 1.5;\n  padding: 6px 8px;\n}\n\n.rb_hint_left:before,\n.rb_hint_right:before {\n  border-color: transparent var(--ts-accent);\n}\n\n/* Form controls */\n.filter_select,\n#stepper_container,\n#add_caption_text_input,\n.text_input {\n  border: 1px solid var(--ts-border);\n  border-radius: var(--ts-radius-small);\n  background: var(--ts-surface);\n  color: var(--ts-text);\n}\n\n.filter_select {\n  font-size: 11px;\n  padding: 2px;\n}\n\n.filter_select:focus,\n#add_caption_text_input:focus,\n.text_input:focus {\n  outline: 2px solid var(--ts-accent-soft);\n  border-color: var(--ts-border-strong);\n}\n\nselect > option:hover {\n  background-color: var(--ts-accent-soft);\n  color: var(--ts-text);\n}\n\n#stepper_svg_placeholder {\n  fill: #9ca3af;\n}\n\n.scene_delete rect {\n  stroke: #c7ccd4;\n}\n\n.colorpicker_wrapper {\n  border-color: var(--ts-border-strong);\n  border-radius: 3px;\n  box-shadow: none;\n  -webkit-box-shadow: none;\n  overflow: hidden;\n}\n\n.colorpicker:hover,\n.colorpicker_wrapper:hover {\n  border: 1px solid var(--ts-accent);\n}\n\n/* Primary action */\n.draw_timeline,\n.draw_timeline:hover {\n  background: var(--ts-accent);\n  background-image: none;\n  border: 1px solid var(--ts-accent);\n  border-radius: var(--ts-radius-small);\n  transition: opacity 0.15s ease;\n}\n\n.draw_timeline:hover {\n  opacity: 0.88;\n}\n\n/* Import panel dividers */\n#data_picker,\n#timeline_metadata {\n  border-top-color: var(--ts-border);\n}\n\n.data_story_picker {\n  border-right-color: var(--ts-border);\n}\n\n/* Footer */\n#footer {\n  background: var(--ts-surface);\n  border: 0;\n  border-top: 1px solid var(--ts-border);\n  box-sizing: border-box;\n}\n\n.footer_text,\n.footer_text_left,\na {\n  color: var(--ts-text-muted);\n}\n\n/* Chart chrome: literal colours, because exported SVG and PNG files carry these rules without the variables */\n.legend_rect {\n  stroke: #c7ccd4;\n  rx: 6px;\n}\n\n.legend:hover > .legend_rect {\n  stroke: #1f2937;\n}\n\n.legend_title {\n  fill: #1f2937;\n  font-stretch: normal;\n}\n\n.legend_element_g text {\n  fill: #4b5563;\n}\n\n/* Below this width the option panel has no room for the wider captions */\n@media (max-width: 1040px) {\n  .option_rb {\n    min-width: 0;\n  }\n\n  .option_rb_label {\n    font-size: 9px;\n  }\n}\n", ""]);
 
 // exports
 

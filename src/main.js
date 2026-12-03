@@ -230,6 +230,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     .on("end", function () {
       globals.legend_x = d3.select(this).attr("x");
       globals.legend_y = d3.select(this).attr("y");
+      globals.legend_user_placed = true;
 
       logEvent("legend moved to: " + globals.legend_x + ", " + globals.legend_y, "legend");
     });
@@ -287,6 +288,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
 
       globals.legend_x = 0;
       globals.legend_y = 0;
+      globals.legend_user_placed = true;
     }
     if (event.keyCode === 82 && event.altKey) {
       // recover legend
@@ -387,7 +389,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       name: tr("Hide export panel"),
       id: "export_close_btn",
       class: "img_btn_enabled",
-      src: imageUrls("close.png"),
+      src: imageUrls("close.svg"),
       height: 15,
       width: 15,
       title: tr("Hide export panel")
@@ -411,7 +413,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       type: "image",
       name: tr("Export PNG"),
       class: "img_btn_enabled export--image",
-      src: imageUrls("png.png"),
+      src: imageUrls("png.svg"),
       height: 30,
       width: 30,
       title: tr("Export PNG")
@@ -429,7 +431,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       type: "image",
       name: tr("Export SVG"),
       class: "img_btn_enabled export--image",
-      src: imageUrls("svg.png"),
+      src: imageUrls("svg.svg"),
       height: 30,
       width: 30,
       title: tr("Export SVG")
@@ -447,7 +449,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       type: "image",
       name: tr("Export animated GIF"),
       class: "img_btn_enabled export--image",
-      src: imageUrls("gif.png"),
+      src: imageUrls("gif.svg"),
       height: 30,
       width: 30,
       title: tr("Export animated GIF")
@@ -495,7 +497,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       type: "image",
       name: tr("Export story"),
       class: "img_btn_enabled",
-      src: imageUrls("story.png"),
+      src: imageUrls("story.svg"),
       height: 30,
       width: 30,
       title: tr("Export story")
@@ -583,7 +585,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       name: tr("Hide import panel"),
       id: "import_close_btn",
       class: "img_btn_enabled",
-      src: imageUrls("close.png"),
+      src: imageUrls("close.svg"),
       height: 15,
       width: 15,
       title: tr("Hide import panel")
@@ -884,7 +886,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       name: tr("Add Caption"),
       id: "add_caption_btn",
       class: "img_btn_enabled",
-      src: imageUrls("check.png"),
+      src: imageUrls("check.svg"),
       height: 20,
       width: 20,
       title: tr("Add Caption")
@@ -1027,7 +1029,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
             .call(utils.attrs({
               id: "record_scene_btn",
               class: "img_btn_disabled",
-              src: imageUrls("record.png"),
+              src: imageUrls("record.svg"),
               height: 20,
               width: 20,
               title: tr("Record Scene")
@@ -1045,7 +1047,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
             .attr("id", "prev_scene_btn")
             .attr("height", 20)
             .attr("width", 20)
-            .attr("src", imageUrls("prev.png"))
+            .attr("src", imageUrls("prev.svg"))
             .attr("class", "img_btn_disabled")
             .attr("title", tr("Previous Scene"))
             .on("click", function () {
@@ -1060,7 +1062,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
             .attr("width", 20)
             .attr("class", "img_btn_disabled")
             .attr("id", "next_scene_btn")
-            .attr("src", imageUrls("next.png"))
+            .attr("src", imageUrls("next.svg"))
             .attr("title", tr("Next Scene"))
             .on("click", function () {
               goNextScene();
@@ -1088,7 +1090,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
             .call(utils.attrs({
               id: "play_scene_btn",
               class: "img_btn_disabled",
-              src: imageUrls("play.png"),
+              src: imageUrls("play.svg"),
               height: 20,
               width: 20,
               title: tr("Toggle Playback Mode")
@@ -1318,7 +1320,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
         name: tr("Hide filter panel"),
         id: "export_close_btn",
         class: "img_btn_enabled",
-        src: imageUrls("close.png"),
+        src: imageUrls("close.svg"),
         height: 15,
         width: 15,
         title: tr("Hide filter panel")
@@ -1383,7 +1385,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
           return d;
         },
         src: function (d) {
-          return imageUrls(d === "Emphasize" ? "highlight.png" : "hide.png");
+          return imageUrls(d === "Emphasize" ? "highlight.svg" : "hide.svg");
         }
       }))
       .style("margin-bottom", "0px");
@@ -1443,7 +1445,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
         height: 30,
         width: 30,
         title: tr("Filter by event category"),
-        src: imageUrls("categories.png")
+        src: imageUrls("categories.svg")
       }));
 
     var all_categories = ["( All )"];
@@ -1516,7 +1518,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
         height: 30,
         width: 30,
         title: tr("Filter by event facet"),
-        src: imageUrls("facets.png")
+        src: imageUrls("facets.svg")
       }));
 
     var all_facets = ["( All )"];
@@ -1608,7 +1610,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
         height: 30,
         width: 30,
         title: tr("Filter by chronological segment"),
-        src: imageUrls("segments.png")
+        src: imageUrls("segments.svg")
       }));
 
     var all_segments = ["( All )"];
@@ -1653,7 +1655,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     selectWithParent("#timeline_metadata_contents")
       .append("div")
       .attr("class", "timeline_metadata_contents_div")
-      .html("<p class='metadata_content'><img src='" + imageUrls("timeline.png") + "' width='36px' style='float: left; padding-right: 5px;'/><strong>" + tr("Cardinality & extent") + "</strong>: " +
+      .html("<p class='metadata_content'><img src='" + imageUrls("timeline.svg") + "' width='36px' style='float: left; padding-right: 5px;'/><strong>" + tr("Cardinality & extent") + "</strong>: " +
       tr("{count} unique events spanning {range}", { count: globals.active_data.length, range: globals.range_text }) + " <br><strong>" + tr("Granularity") + "</strong>: " + tr(globals.segment_granularity) + "</p>");
 
     var category_metadata = selectWithParent("#timeline_metadata_contents")
@@ -1664,7 +1666,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
     var category_metadata_p = category_metadata
       .append("p")
       .attr("class", "metadata_content")
-      .html("<img src='" + imageUrls("categories.png") + "' width='36px' style='float: left; padding-right: 5px;'/><strong>" + tr("Event categories") + "</strong>: ( " + globals.num_categories + " ) <em><strong>" + tr("Note") + "</strong>: " + tr("click on the swatches to assign custom colors to categories.") + "</em><br>");
+      .html("<img src='" + imageUrls("categories.svg") + "' width='36px' style='float: left; padding-right: 5px;'/><strong>" + tr("Event categories") + "</strong>: ( " + globals.num_categories + " ) <em><strong>" + tr("Note") + "</strong>: " + tr("click on the swatches to assign custom colors to categories.") + "</em><br>");
 
     var category_metadata_element = category_metadata_p.selectAll(".category_element")
       .data(globals.categories.domain().sort())
@@ -1709,7 +1711,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       .attr("class", "timeline_metadata_contents_div")
       .style("border-top", "1px dashed #999")
       .html(
-      "<p class='metadata_content'><img src='" + imageUrls("facets.png") + "' width='36px' style='float: left; padding-right: 5px;'/><strong>" + tr("Timeline facets") + "</strong>: " +
+      "<p class='metadata_content'><img src='" + imageUrls("facets.svg") + "' width='36px' style='float: left; padding-right: 5px;'/><strong>" + tr("Timeline facets") + "</strong>: " +
       ((globals.facets.domain().length > 1) ? ("( " + globals.num_facets + " ) " + globals.facets.domain().slice(0, 30).map(escapeHtml).join(" .. ")) : tr("(none)")) + "</p>");
 
     if (shouldDrawTimeline) {
@@ -1736,6 +1738,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       .tl_scale(this.value)
       .height(globals.height)
       .width(globals.width));
+    scheduleLegendPlacement();
 
     updateRadioBttns(timeline_vis.tl_scale(), timeline_vis.tl_layout(), timeline_vis.tl_representation());
   });
@@ -1759,6 +1762,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       .tl_layout(this.value)
       .height(globals.height)
       .width(globals.width));
+    scheduleLegendPlacement();
 
     updateRadioBttns(timeline_vis.tl_scale(), timeline_vis.tl_layout(), timeline_vis.tl_representation());
   });
@@ -1792,6 +1796,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
       .tl_representation(this.value)
       .height(globals.height)
       .width(globals.width));
+    scheduleLegendPlacement();
 
     if (timeline_vis.tl_representation() === "Curve" && !globals.dirty_curve) {
       selectWithParent(".timeline_frame").style("cursor", "crosshair");
@@ -2199,6 +2204,7 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
 
     globals.legend_x = scene.s_legend_x;
     globals.legend_y = scene.s_legend_y;
+    globals.legend_user_placed = true;
 
     main_svg.selectAll(".timeline_caption").remove();
 
@@ -2543,6 +2549,9 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
         .attr("dy", "1.4em")
         .attr("dx", "0em")
         .attr("transform", "translate(5,0)rotate(0)");
+
+      globals.legend_user_placed = !!hasScenes;
+      scheduleLegendPlacement();
     }
 
     return new Promise(resolve => {
@@ -2555,6 +2564,90 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
   }
 
   instance._drawTimeline = drawTimeline;
+
+  /**
+   * Moves the legend to the corner of the visible canvas where it covers the least of the timeline.
+   * It stays where it is once the user has dragged it or a scene has positioned it.
+   */
+  var legendPlacementToken = 0;
+
+  function overlapArea(a, b) {
+    var w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    var h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    return w > 0 && h > 0 ? w * h : 0;
+  }
+
+  function placeLegend() {
+    var legend = selectWithParent(".legend");
+    if (globals.legend_user_placed || instance.playback_mode || legend.empty() || !instance._container.node()) {
+      return;
+    }
+
+    var svgBox = main_svg.node().getBoundingClientRect();
+    var viewBox = instance._container.node().getBoundingClientRect();
+    var legendBox = legend.select(".legend_rect").node().getBoundingClientRect();
+    var visibleWidth = Math.min(svgBox.right, viewBox.right) - svgBox.left;
+    var visibleHeight = Math.min(svgBox.bottom, viewBox.bottom) - svgBox.top;
+    var right = Math.max(0, visibleWidth - legendBox.width - 10);
+    var bottom = Math.max(globals.margin.top, visibleHeight - globals.margin.bottom - legendBox.height);
+
+    var marks = [];
+    main_svg.selectAll(".timeline_event_g, .facet_title, .segment_title").each(function () {
+      var box = this.getBoundingClientRect();
+      if (box.width > 0 && box.height > 0) {
+        marks.push(box);
+      }
+    });
+
+    var best;
+    [[0, globals.margin.top], [right, globals.margin.top], [0, bottom], [right, bottom]].forEach(function (corner) {
+      var box = {
+        left: svgBox.left + corner[0],
+        top: svgBox.top + corner[1],
+        right: svgBox.left + corner[0] + legendBox.width,
+        bottom: svgBox.top + corner[1] + legendBox.height
+      };
+      var covered = marks.reduce(function (sum, mark) {
+        return sum + overlapArea(box, mark);
+      }, 0);
+      if (!best || covered < best.covered) {
+        best = { x: corner[0], y: corner[1], covered: covered };
+      }
+    });
+
+    legend.transition()
+      .duration(instance._getAnimationStepDuration())
+      .attr("x", best.x)
+      .attr("y", best.y);
+
+    globals.legend_x = best.x;
+    globals.legend_y = best.y;
+  }
+
+  // The timeline settles over several animation steps, so wait until the marks stop moving.
+  function scheduleLegendPlacement() {
+    var token = ++legendPlacementToken;
+    var previous = null;
+    var checksLeft = 30;
+    var check = function () {
+      if (token !== legendPlacementToken) {
+        return;
+      }
+      var signature = "";
+      main_svg.selectAll(".timeline_event_g").each(function () {
+        var box = this.getBoundingClientRect();
+        signature += Math.round(box.left) + "," + Math.round(box.top) + "," + Math.round(box.width) + ";";
+      });
+      checksLeft -= 1;
+      if ((signature && signature === previous) || checksLeft <= 0) {
+        placeLegend();
+      } else {
+        previous = signature;
+        setTimeout(check, 400);
+      }
+    };
+    setTimeout(check, 400);
+  }
 
   /**
 
@@ -3716,19 +3809,6 @@ function TimelineStoryteller(isServerless, showDemo, parentElement) {
   });
 
 
-  selectWithParent()
-    .append("div")
-    .attr("id", "hint_div")
-    .attr("class", "control_div");
-
-  var intro_div = selectWithParent("#hint_div")
-    .append("div")
-    .attr("id", "intro_div");
-
-  intro_div.append("div")
-    .attr("class", "intro_btn")
-    .html("<a title='" + tr("About & getting started") + "' href='" + helpUrl + "' target='_blank'><img src='" + imageUrls("q.png") + "' width=30 height=30 class='img_btn_enabled'></img></a>");
-
   /**
    * Sets the color for the given category
    * @param {string} category The category to change
@@ -3870,7 +3950,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
       label: tr("Open"),
       items: [{
         name: tr("Load timeline data"),
-        image: imageUrls("open.png"),
+        image: imageUrls("open.svg"),
         id: "import_visible_btn",
         click: function (instance) {
           selectWithParent("#filter_div").style("display", "none");
@@ -3892,7 +3972,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
       label: tr("Annotate"),
       items: [{
         name: tr("Add caption"),
-        image: imageUrls("caption.png"),
+        image: imageUrls("caption.svg"),
         click: function (instance) {
           logEvent("open caption dialog", "annotation");
 
@@ -3906,7 +3986,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
         }
       }, {
         name: tr("Add image"),
-        image: imageUrls("image.png"),
+        image: imageUrls("image.svg"),
         click: function (instance) {
           logEvent("open image dialog", "annotation");
 
@@ -3920,7 +4000,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
         }
       }, {
         name: tr("Clear annotations, captions, & images"),
-        image: imageUrls("clear.png"),
+        image: imageUrls("clear.svg"),
         click: function (instance) {
           instance.clearCanvas();
         }
@@ -3930,7 +4010,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
       label: tr("Filter"),
       items: [{
         text: tr("Export"),
-        image: imageUrls("filter.png"),
+        image: imageUrls("filter.svg"),
         click: function (instance) {
           logEvent("open filter dialog", "filter");
 
@@ -3952,7 +4032,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
       label: tr("Export"),
       items: [{
         text: tr("Export"),
-        image: imageUrls("export.png"),
+        image: imageUrls("export.svg"),
         click: function (instance) {
           selectWithParent("#filter_div").style("display", "none");
           selectWithParent("#caption_div").style("display", "none");
@@ -4000,7 +4080,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
         },
         file: {
           text: tr("Load Saved Story"),
-          image: imageUrls("story.png"),
+          image: imageUrls("story.svg"),
           width: 40,
           height: 40,
           init: function (inst, element) {
@@ -4066,7 +4146,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
         },
         json: {
           name: tr("Load from JSON"),
-          image: imageUrls("json.png"),
+          image: imageUrls("json.svg"),
           init: (inst, element) => {
             element
               .append("input")
@@ -4097,7 +4177,7 @@ TimelineStoryteller.DEFAULT_OPTIONS = Object.freeze({
         },
         csv: {
           name: tr("Load from CSV"),
-          image: imageUrls("csv.png"),
+          image: imageUrls("csv.svg"),
           init: (inst, element) => {
             element
               .append("input")
@@ -4942,7 +5022,6 @@ TimelineStoryteller.prototype.setUIScale = function (scale) {
   this.importPanel.element.style("transform", "scale(" + scale + ")");
   selectWithParent("#navigation_div").style("transform", "scale(" + scale + ")");
   selectWithParent("#menu_div").style("transform", "scale(" + scale + ")");
-  selectWithParent("#hint_div").style("transform", "scale(" + scale + ")");
 };
 
 /**
@@ -4971,8 +5050,6 @@ TimelineStoryteller.prototype.applyOptions = function (updateMenu) {
 
   // allowImageExport
   selectAllWithParent(".export--image").style("display", (!options.export || options.export.images === false) ? "none" : null);
-
-  selectAllWithParent("#hint_div").style("display", options.showHints === false ? "none" : null);
 
   if (updateMenu) {
     this._initializeMenu(options.menu);
@@ -5217,8 +5294,6 @@ TimelineStoryteller.prototype.setPlaybackMode = function (isPlayback, addLog) {
 
   toggleElement(optionDiv, "top", 10);
   toggleElement(menuDiv, "left", 10);
-  toggleElement(selectWithParent("#hint_div"), "top", 20);
-  toggleElement(selectWithParent("#intro_div"), "top", 10);
   toggleElement(selectWithParent("#footer"), "bottom", 0);
 
   // Toggle a playback-mode class

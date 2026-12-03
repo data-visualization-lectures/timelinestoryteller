@@ -95,7 +95,7 @@ AddImageDialog.prototype._addSelectedFile = function (file) {
   fileContainer
     .append("img")
       .attr("class", "selected_file_remove_btn")
-      .attr("src", imageUrls("close.png"));
+      .attr("src", imageUrls("close.svg"));
   fileContainer.on("click", () => {
     this.reset(false);
   });
